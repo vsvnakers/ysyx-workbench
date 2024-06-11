@@ -24,8 +24,21 @@ const char *regs[] = {
 };
 
 void isa_reg_display() {
+  int reg_num = ARRLEN(regs);
+  for (int i = 0; i < reg_num; i++)
+    printf("$%s   \t--->   \t0x%08x\n", regs[i], cpu.gpr[i]);
 }
 
-word_t isa_reg_str2val(const char *s, bool *success) {
+word_t isa_reg_str2val(const char *s, bool *success) { ////*Get Registers Value
+  if(!strcmp(s, "$0")) 
+      {*success = true; return cpu.gpr[0];}////*If the register is $0, return 0
+  if(!strcmp(s, "$pc"))  //counter
+      {*success = true; return cpu.pc;}////*If the register is $pc, return the value of pc
+
+  for(int i = 1; i < 32; i++)
+  {
+    if(!strcmp(s + 1, regs[i])) {*success = true; return cpu.gpr[i];}
+  }
+   ////*If the register is not found, return true
   return 0;
 }
