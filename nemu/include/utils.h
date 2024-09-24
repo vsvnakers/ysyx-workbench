@@ -18,6 +18,11 @@
 
 #include <common.h>
 
+void trace_inst();
+void display_inst();
+void display_pread();
+void display_pwrite();
+
 // ----------- state -----------
 
 enum { NEMU_RUNNING, NEMU_STOP, NEMU_END, NEMU_ABORT, NEMU_QUIT };

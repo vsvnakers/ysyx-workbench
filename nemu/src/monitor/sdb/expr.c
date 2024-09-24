@@ -189,18 +189,19 @@ int find_osl(int p, int q)         ////* find operation symbol's position
     {
       switch(tokens[i].type)
       {
-        case '+': case '-': tmp_type = 3; break;
-        case '*': case '/': tmp_type = 2; break;
-        case TK_LT: case TK_GT: case TK_LE: case TK_GE: tmp_type = 4; break;
-        case TK_EQ: case TK_NEQ:  case TK_AND: case TK_OR : tmp_type = 4; break;
-        case TK_DEREF: tmp_type = 5; break;
-        case TK_REG: tmp_type = 6; break;/////////////
+        case '+': case '-': tmp_type = 4; break;
+        case '*': tmp_type = 2; break;
+        case '/': tmp_type = 2; break;
+        case TK_LT: case TK_GT: case TK_LE: case TK_GE: tmp_type = 5; break;
+        case TK_EQ: case TK_NEQ:  case TK_AND: case TK_OR : tmp_type = 5; break;
+        case TK_DEREF: tmp_type = 6; break;
+        case TK_REG: tmp_type = 7; break;/////////////
                                          /////////// Reg 
         case TK_NUM: case TK_HEX: break;
         default:assert(0);break;
       }
     }
-    if((tokens[i].type == '-' || tmp_type > op_type) && pars == 0) ////// Perfect
+    if( tmp_type >= op_type && pars == 0) ////// Perfect
     {
       op_type = tmp_type;
       res = i;

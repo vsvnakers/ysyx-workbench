@@ -43,3 +43,28 @@ void free(void *ptr) {
 }
 
 #endif
+
+/*
+#define MEMORY_POOL_SIZE 1024 * 1024  // 定义一个1MB的内存池
+static char memory_pool[MEMORY_POOL_SIZE]; // 静态内存池
+static void *free_ptr = memory_pool;       // 指向下一个可用的空闲内存块
+
+void *malloc(size_t size) {
+    if ((char*)free_ptr + size > MEMORY_POOL_SIZE) {
+        // 如果超出了内存池的大小，返回 NULL
+        return NULL;
+    }
+    
+    // 返回当前空闲指针并移动到下一段空闲内存
+    void *ptr = free_ptr;
+    free_ptr = (char*)free_ptr + size;
+    return ptr;
+}
+
+void free(void *ptr) {
+    // 简单的内存分配器无法回收内存（为简化不做回收）
+}
+
+
+*/
+

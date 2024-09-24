@@ -1,0 +1,39 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design internal header
+// See Vledmodule.h for the primary calling header
+
+#ifndef VERILATED_VLEDMODULE___024ROOT_H_
+#define VERILATED_VLEDMODULE___024ROOT_H_  // guard
+
+#include "verilated.h"
+
+class Vledmodule__Syms;
+
+class Vledmodule___024root final : public VerilatedModule {
+  public:
+
+    // DESIGN SPECIFIC STATE
+    VL_IN8(clk,0,0);
+    VL_OUT8(led,0,0);
+    VL_IN8(rst,0,0);
+    CData/*2:0*/ ledmodule__DOT__counter;
+    CData/*0:0*/ __Vtrigrprev__TOP__clk;
+    CData/*0:0*/ __VactContinue;
+    IData/*31:0*/ __VactIterCount;
+    VlTriggerVec<1> __VactTriggered;
+    VlTriggerVec<1> __VnbaTriggered;
+
+    // INTERNAL VARIABLES
+    Vledmodule__Syms* const vlSymsp;
+
+    // CONSTRUCTORS
+    Vledmodule___024root(Vledmodule__Syms* symsp, const char* v__name);
+    ~Vledmodule___024root();
+    VL_UNCOPYABLE(Vledmodule___024root);
+
+    // INTERNAL METHODS
+    void __Vconfigure(bool first);
+} VL_ATTR_ALIGNED(VL_CACHE_LINE_BYTES);
+
+
+#endif  // guard

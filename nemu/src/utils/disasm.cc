@@ -92,6 +92,7 @@ extern "C" void init_disasm(const char *triple) {
     gIP->applyTargetSpecificCLOption("no-aliases");
 }
 
+// 将二进制指令“反汇编”为字符串
 extern "C" void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte) {
   MCInst inst;
   llvm::ArrayRef<uint8_t> arr(code, nbyte);
@@ -107,3 +108,8 @@ extern "C" void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int
   assert((int)s.length() - skip < size);
   strcpy(str, p);
 }
+/*利用LLVM的解码功能，将给定的机器码解码成汇编语言指令，并将结果存储在提供的字符数组‘str’钟。
+它首先通过‘个体Instruction’解码机器码，然后通过‘printInst’将解码结果格式化为刻度的汇编指令。
+最后通过‘strcpy’将结果存储到输出字符数组中。
+*/
+
