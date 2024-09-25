@@ -1,5 +1,7 @@
 #include <common.h>
 #include <utils.h>
+#include <elf.h>
+
 #define MAX_IRINGBUF 16
 
 // itrace
