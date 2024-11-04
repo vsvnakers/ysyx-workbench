@@ -20,7 +20,7 @@ void trace_inst(word_t pc, uint32_t inst){
     p_cur = (p_cur + 1) % MAX_IRINGBUF;
     if(p_cur == 0)full = true;
 }
-
+#ifdef CONFIG_ITRACE
 void display_inst(){
     if(!full && !p_cur)return ;
 
@@ -42,7 +42,7 @@ void display_inst(){
     }while ((i = (i+1)%MAX_IRINGBUF) != end);
     puts(ANSI_NONE);
 }
-
+#endif
 // mtrace
 void display_pread(paddr_t addr, int len){
     printf("pread at " FMT_PADDR " len = %d\n", addr, len);
@@ -52,6 +52,13 @@ void display_pwrite(paddr_t addr, int len, word_t data){
 }
 
 // ftrace
+void trace_func_call(paddr_t pc, paddr_t target){
+    printf("Call from " FMT_PADDR " to " FMT_PADDR "\n", pc, target);
+}
+
+void trace_func_ret(paddr_t pc){
+    printf("Return to " FMT_PADDR "\n", pc);
+}
 
 
 

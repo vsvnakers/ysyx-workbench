@@ -104,8 +104,8 @@ static void statistic() {
 }
 
 void assert_fail_msg() {
-  display_inst();//new added / iringbuf() function
-
+  //new added / iringbuf() function
+  IFDEF(CONFIG_ITRACE, display_inst());
   isa_reg_display();
   statistic();
 }

@@ -48,6 +48,13 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
               out[len++] = *str++;
             break;
           }
+          case 'c':
+				  {
+            char ch= (char)va_arg(ap,int);
+				    out[len]=ch;
+				    len++;
+				    break;
+          }
         }
         break;
       }

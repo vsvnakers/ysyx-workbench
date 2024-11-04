@@ -157,6 +157,18 @@ config MTRACE
   bool "Enable memory tracer <mtrace>"
   default y
 
+config FTRACE
+  bool "Enable memory (fake) tracer <ftrace>"
+  default y
+
+config DTRACE
+  bool "Enable device-trace"
+  default y 
+  
+config DTRACE_COND
+  depends on DTRACE
+  string "XXX"
+  default "true"
 
 config DIFFTEST
   depends on TARGET_NATIVE_ELF

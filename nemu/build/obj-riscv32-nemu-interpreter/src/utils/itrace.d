@@ -3,6 +3,7 @@ cmd_/home/ysyx/ysyx-workbench/nemu/build/obj-riscv32-nemu-interpreter/src/utils/
 source_/home/ysyx/ysyx-workbench/nemu/build/obj-riscv32-nemu-interpreter/src/utils/itrace.o := src/utils/itrace.c
 
 deps_/home/ysyx/ysyx-workbench/nemu/build/obj-riscv32-nemu-interpreter/src/utils/itrace.o := \
+    $(wildcard include/config/itrace.h) \
   /home/ysyx/ysyx-workbench/nemu/include/common.h \
     $(wildcard include/config/target/am.h) \
     $(wildcard include/config/mbase.h) \

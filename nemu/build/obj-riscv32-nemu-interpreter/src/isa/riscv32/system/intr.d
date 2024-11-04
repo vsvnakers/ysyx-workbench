@@ -3,6 +3,7 @@ cmd_/home/ysyx/ysyx-workbench/nemu/build/obj-riscv32-nemu-interpreter/src/isa/ri
 source_/home/ysyx/ysyx-workbench/nemu/build/obj-riscv32-nemu-interpreter/src/isa/riscv32/system/intr.o := src/isa/riscv32/system/intr.c
 
 deps_/home/ysyx/ysyx-workbench/nemu/build/obj-riscv32-nemu-interpreter/src/isa/riscv32/system/intr.o := \
+    $(wildcard include/config/difftest.h) \
   /home/ysyx/ysyx-workbench/nemu/include/isa.h \
   /home/ysyx/ysyx-workbench/nemu/src/isa/riscv32/include/isa-def.h \
     $(wildcard include/config/rve.h) \
