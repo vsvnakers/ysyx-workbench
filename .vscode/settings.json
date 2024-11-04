@@ -1,0 +1,12 @@
+{
+    "files.associations": {
+        "am.h": "c",
+        "stdarg.h": "c",
+        "decode.h": "c",
+        "ifetch.h": "c",
+        "vaddr.h": "c",
+        "common.h": "c",
+        "cpu.h": "c",
+        "nemu.h": "c"
+    }
+}
