@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <common.h>
+
+
+#define CONFIG_MBASE 0x80000000;
+#define CONFIG_MSIZE 0x80000000;
+
+static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
+
+uint8_t* guest_to_host(paddr_t paddr) { 
+    return pmem + paddr - CONFIG_MBASE;
+}
+
+static inline word_t host_read(void *addr, int len) {
+  switch (len) {
+    case 1: return *(uint8_t  *)addr;
+    case 2: return *(uint16_t *)addr;
+    case 4: return *(uint32_t *)addr;
+    //IFDEF(CONFIG_ISA64, case 8: return *(uint64_t *)addr);
+    default:{printf("pmem_read go wrong.\n"); assert(0); return 0;
+  }
+}
+
+static inline bool check_pmem(sword_t addr){
+    return (addr >= 0x80000000 && addr <= 0x8ffffffff);
+}
+
+static void out_of_bound(paddr_t addr) {
+    panic("Error: \naddress = 0x%08x, pc = 0x%08x", addr, 0 );
+}
+
+static word_t pmem_read(paddr_t paddr, int len) {
+    word_t ret = host_read(guest_to_host(addr), len);
+    return ret;
+}
+
+// word_t -> uint32_t, sword_t -> int32_t
+extern "C" int pc_read(int pc){
+    word_t addr = (word_t) pc;
+    if(pc == 0) addr = 0x80000000;
+    if (likely(check_pmem(pc))) return pmem_read(pc, 4);
+    // Device -> mmio_read();
+    out_of_bound(pc);
+    return 0x80000000;
+}
+
+
+/*
+pmem：指向主机内存中用于模拟客体物理内存的起始地址。
+paddr：客体物理地址，客体程序希望访问的内存地址。
+CONFIG_MBASE：客体物理内存的基地址，表示客体物理内存空间的起始地址。
+
+likely() PG_ALIGN 在 "macro.h" 里定义
+// ---未做--- 
+
+
+*/
+
+
+
+
+

@@ -1,6 +1,13 @@
 #include <stdio.h>
+#include <csdint>
 
-int main() {
-  printf("Hello, ysyx!\n");
-  return 0;
+#include "Vysyx_2306031_top"
+#include "mem.h"
+
+Vysyx_2306031_top *top = NULL;
+
+int main(){
+
+
+  
 }

@@ -3,20 +3,26 @@ module ysyx_23060319_mem_inst(
     output reg [31:0]  inst_dout
 );
 
-// 定义指令存储器的深度，这里假设存储器可以存储1024条指令
-    reg  [31:0] inst_mem[0:1023];
+// // 定义指令存储器的深度，这里假设存储器可以存储1024条指令
+//     reg  [31:0] inst_mem[0:1023];
 
-/*-----------Initialize_Code_Load---------------*/
-initial
-begin
-    for(integer i=0;i<1023;i=i+1) inst_mem[i] = 32'b0;
-end
-/*--------------此处应该导入dpi-c-----------------*/
-                /*-----------*/
-/*----------------------------------------------*/
-always@(*)begin ////指令输出////
-    inst_dout = inst_mem[inst_addr[11:2]]; // 2**10 = 1024 
-end
+// /*-----------Initialize_Code_Load---------------*/
+// initial
+// begin
+//     for(integer i=0;i<1023;i=i+1) inst_mem[i] = 32'b0;
+// end
+// /*--------------此处应该导入dpi-c-----------------*/
+//                 /*-----------*/
+// /*----------------------------------------------*/
+// always@(*)begin ////指令输出////
+//     inst_dout = inst_mem[inst_addr[11:2]]; // 2**10 = 1024 
+// end
+
+import "DPI-C" function int pc_read(input int pc);
+
+    always @(*) begin
+        inst_dout = pc_read(pc);
+    end
 
 endmodule
 /*
