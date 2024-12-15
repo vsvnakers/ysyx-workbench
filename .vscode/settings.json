@@ -7,6 +7,8 @@
         "vaddr.h": "c",
         "common.h": "c",
         "cpu.h": "c",
-        "nemu.h": "c"
+        "nemu.h": "c",
+        "klib-macros.h": "c",
+        "npc.h": "c"
     }
 }
