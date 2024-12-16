@@ -1,13 +1,15 @@
-#include <stdio.h>
-#include <csdint>
+#include "Vysyx_23060319_top.h" // Verilated 顶层模块头文件
+#include "verilated.h"
 
-#include "Vysyx_2306031_top"
-#include "mem.h"
+int main(int argc, char** argv) {
+    Verilated::commandArgs(argc, argv);  // 初始化 Verilator
+    Vysyx_23060319_top* top = new Vysyx_23060319_top; // 实例化顶层模块
 
-Vysyx_2306031_top *top = NULL;
+    // 仿真循环
+    while (!Verilated::gotFinish()) {
+        top->eval(); // 进行一次仿真评估
+    }
 
-int main(){
-
-
-  
+    delete top; // 释放资源
+    return 0;
 }

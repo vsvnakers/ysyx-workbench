@@ -18,13 +18,13 @@ module ysyx_23060319_data_memory (
             // Reset memory (optional)
             integer i;                        // 定义循环变量
             for (i = 0; i < 256; i = i + 1) begin // 循环遍历所有内存单元
-                memory[i] <= 32'b0;           // 将每个内存单元复位为0
+                memory[i] = 32'b0;           // 将每个内存单元复位为0
             end
         end else if (mem_write) begin         // 如果写使能信号有效
             case (mem_size)
-                3'b000: memory[addr[7:0]][7:0] <= write_data[7:0];   // sb 指令：写入字节
+                3'b000: memory[addr[7:0]][7:0]  <= write_data[7:0];  // sb 指令：写入字节
                 3'b001: memory[addr[7:0]][15:0] <= write_data[15:0]; // sh 指令：写入半字
-                3'b010: memory[addr[7:0]] <= write_data;             // sw 指令：写入字
+                3'b010: memory[addr[7:0]]       <= write_data;       // sw 指令：写入字
                 default: ; // 默认情况下不进行任何操作
             endcase
         end

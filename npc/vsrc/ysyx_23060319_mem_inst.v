@@ -21,7 +21,7 @@ module ysyx_23060319_mem_inst(
 import "DPI-C" function int pc_read(input int pc);
 
     always @(*) begin
-        inst_dout = pc_read(pc);
+        inst_dout = pc_read(inst_addr);
     end
 
 endmodule
