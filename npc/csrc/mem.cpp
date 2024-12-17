@@ -27,8 +27,8 @@ static inline word_t host_read(void *addr, int len) {
   }
 }
 
-static inline bool check_pmem(sword_t addr) {
-    return (addr >= 0x80000000 && addr <= 0x8ffffffff);
+static inline bool check_pmem(paddr_t addr) {
+    return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
 static void out_of_bound(paddr_t addr) {

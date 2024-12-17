@@ -2,7 +2,9 @@
 // DESCRIPTION: Verilator output: Design implementation internals
 // See Vysyx_23060319_top.h for the primary calling header
 
-#include "Vysyx_23060319_top__pch.h"
+#include "verilated.h"
+#include "verilated_dpi.h"
+
 #include "Vysyx_23060319_top__Syms.h"
 #include "Vysyx_23060319_top___024root.h"
 
@@ -23,17 +25,18 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___dump_triggers__act(Vysyx_230603
 #endif  // VL_DEBUG
 
 void Vysyx_23060319_top___024root___eval_triggers__act(Vysyx_23060319_top___024root* vlSelf) {
-    (void)vlSelf;  // Prevent unused variable warning
+    if (false && vlSelf) {}  // Prevent unused
     Vysyx_23060319_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root___eval_triggers__act\n"); );
-    auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    vlSelfRef.__VactTriggered.set(0U, ((IData)(vlSelfRef.clk) 
-                                       & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0))));
-    vlSelfRef.__VactTriggered.set(1U, ((IData)(vlSelfRef.rst) 
-                                       & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__rst__0))));
-    vlSelfRef.__Vtrigprevexpr___TOP__clk__0 = vlSelfRef.clk;
-    vlSelfRef.__Vtrigprevexpr___TOP__rst__0 = vlSelfRef.rst;
+    vlSelf->__VactTriggered.at(0U) = (((IData)(vlSelf->clk) 
+                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk))) 
+                                      | ((IData)(vlSelf->rst) 
+                                         & (~ (IData)(vlSelf->__Vtrigrprev__TOP__rst))));
+    vlSelf->__VactTriggered.at(1U) = ((IData)(vlSelf->clk) 
+                                      & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk)));
+    vlSelf->__Vtrigrprev__TOP__clk = vlSelf->clk;
+    vlSelf->__Vtrigrprev__TOP__rst = vlSelf->rst;
 #ifdef VL_DEBUG
     if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {
         Vysyx_23060319_top___024root___dump_triggers__act(vlSelf);
