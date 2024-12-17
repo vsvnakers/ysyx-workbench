@@ -1,9 +1,14 @@
-#include <stdio.h>
-#include <common.h>
+//#include <stdio.h>
+//#include <cstdint>
+#include <cstdio>
+#include <cstdint>
+#include <cassert>
+#include "../include/common.h"
+#include "../include/macro.h"
+#include "../include/util.h"
 
-
-#define CONFIG_MBASE 0x80000000;
-#define CONFIG_MSIZE 0x80000000;
+#define CONFIG_MBASE 0x80000000
+#define CONFIG_MSIZE 0x80000000
 
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 
@@ -18,10 +23,11 @@ static inline word_t host_read(void *addr, int len) {
     case 4: return *(uint32_t *)addr;
     //IFDEF(CONFIG_ISA64, case 8: return *(uint64_t *)addr);
     default:{printf("pmem_read go wrong.\n"); assert(0); return 0;
+    }
   }
 }
 
-static inline bool check_pmem(sword_t addr){
+static inline bool check_pmem(sword_t addr) {
     return (addr >= 0x80000000 && addr <= 0x8ffffffff);
 }
 
@@ -29,13 +35,13 @@ static void out_of_bound(paddr_t addr) {
     panic("Error: \naddress = 0x%08x, pc = 0x%08x", addr, 0 );
 }
 
-static word_t pmem_read(paddr_t paddr, int len) {
+static word_t pmem_read(paddr_t addr, int len) {
     word_t ret = host_read(guest_to_host(addr), len);
     return ret;
 }
 
 // word_t -> uint32_t, sword_t -> int32_t
-extern "C" int pc_read(int pc){
+extern "C" int pc_read(int pc) {
     word_t addr = (word_t) pc;
     if(pc == 0) addr = 0x80000000;
     if (likely(check_pmem(pc))) return pmem_read(pc, 4);
