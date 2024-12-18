@@ -2,9 +2,7 @@
 // DESCRIPTION: Verilator output: Design implementation internals
 // See Vysyx_23060319_top.h for the primary calling header
 
-#include "verilated.h"
-#include "verilated_dpi.h"
-
+#include "Vysyx_23060319_top__pch.h"
 #include "Vysyx_23060319_top__Syms.h"
 #include "Vysyx_23060319_top___024root.h"
 
@@ -19,7 +17,7 @@ Vysyx_23060319_top___024root::Vysyx_23060319_top___024root(Vysyx_23060319_top__S
 }
 
 void Vysyx_23060319_top___024root::__Vconfigure(bool first) {
-    if (false && first) {}  // Prevent unused
+    (void)first;  // Prevent unused variable warning
 }
 
 Vysyx_23060319_top___024root::~Vysyx_23060319_top___024root() {

@@ -1,6 +1,11 @@
 all:
 	@echo "Write this Makefile by your self."
 
+CROSS_COMPILE := riscv64-unknown-elf
+CXX := $(CROSS_COMPILE)-g++
+CC  := $(CROSS_COMPILE)-gcc
+LD  := $(CROSS_COMPILE)-ld
+
 VSRCS = $(shell find $(./vsrc) -name "*.v")
 CSRCS = $(shell find $(./csrc) -name "*.cpp")
 HSRCS = $(shell find $(./include) -name "*.h")
@@ -10,19 +15,30 @@ TOP_MODULE := ysyx_23060319_top
 #-fPIC：生成位置无关代码，便于重定位。
 #-fuse-ld=ld：使用 GNU 链接器，保证兼容性。
 
-CFLAGS += -Wall -Wextra -std=c++17 -fPIC -fno-exceptions -O2
-LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -static --no-help
-VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint -top-module $(TOP_MODULE)
+# CPPFLAGS += -MMD -MP
+
+# # Compile in Verilator runtime debugging, so +verilator+debug works
+# CPPFLAGS += -DVL_DEBUG=1
+
+
+# CFLAGS = $(CPPFLAGS)
+CFLAGS += -Wall --std=c++14 -O2 
+#CFLAGS += -MMD -MP
+#CFLAGS += -DVL_DEBUG=1
+
+#LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -static
+LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -static
+VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint --top-module $(TOP_MODULE)
 
 INCLUDE = -I./include
 
 sim:
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo $(VSRCS)
-	verilator $(VFLAGS) $(VSRCS) $(CSRCS) \
-	$(INCLUDE) \
-	-CFLAGS "$(CFLAGS)" \
-	-LDFLAGS "$(LDFLAGS)"
+	CXX=$(CXX) verilator $(VFLAGS) $(VSRCS) $(CSRCS) \
+	-CFLAGS "$(CFLAGS)" -LDFLAGS "$(LDFLAGS)" \
+
+
 	
 hello:
 	@echo $(CSRCS)

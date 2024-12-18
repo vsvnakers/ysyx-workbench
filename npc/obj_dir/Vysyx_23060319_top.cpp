@@ -1,10 +1,8 @@
 // Verilated -*- C++ -*-
 // DESCRIPTION: Verilator output: Model implementation (design independent parts)
 
-#include "Vysyx_23060319_top.h"
-#include "Vysyx_23060319_top__Syms.h"
+#include "Vysyx_23060319_top__pch.h"
 #include "verilated_vcd_c.h"
-#include "verilated_dpi.h"
 
 //============================================================
 // Constructors
@@ -18,6 +16,8 @@ Vysyx_23060319_top::Vysyx_23060319_top(VerilatedContext* _vcontextp__, const cha
 {
     // Register model with the context
     contextp()->addModel(this);
+    contextp()->traceBaseModelCbAdd(
+        [this](VerilatedTraceBaseC* tfp, int levels, int options) { traceBaseModel(tfp, levels, options); });
 }
 
 Vysyx_23060319_top::Vysyx_23060319_top(const char* _vcname__)
@@ -58,13 +58,9 @@ void Vysyx_23060319_top::eval_step() {
         Vysyx_23060319_top___024root___eval_initial(&(vlSymsp->TOP));
         Vysyx_23060319_top___024root___eval_settle(&(vlSymsp->TOP));
     }
-    // MTask 0 start
-    VL_DEBUG_IF(VL_DBG_MSGF("MTask0 starting\n"););
-    Verilated::mtaskId(0);
     VL_DEBUG_IF(VL_DBG_MSGF("+ Eval\n"););
     Vysyx_23060319_top___024root___eval(&(vlSymsp->TOP));
     // Evaluate cleanup
-    Verilated::endOfThreadMTask(vlSymsp->__Vm_evalMsgQp);
     Verilated::endOfEval(vlSymsp->__Vm_evalMsgQp);
 }
 
@@ -99,12 +95,18 @@ VL_ATTR_COLD void Vysyx_23060319_top::final() {
 const char* Vysyx_23060319_top::hierName() const { return vlSymsp->name(); }
 const char* Vysyx_23060319_top::modelName() const { return "Vysyx_23060319_top"; }
 unsigned Vysyx_23060319_top::threads() const { return 1; }
+void Vysyx_23060319_top::prepareClone() const { contextp()->prepareClone(); }
+void Vysyx_23060319_top::atClone() const {
+    contextp()->threadPoolpOnClone();
+}
 std::unique_ptr<VerilatedTraceConfig> Vysyx_23060319_top::traceConfig() const {
     return std::unique_ptr<VerilatedTraceConfig>{new VerilatedTraceConfig{false, false, false}};
 };
 
 //============================================================
 // Trace configuration
+
+void Vysyx_23060319_top___024root__trace_decl_types(VerilatedVcd* tracep);
 
 void Vysyx_23060319_top___024root__trace_init_top(Vysyx_23060319_top___024root* vlSelf, VerilatedVcd* tracep);
 
@@ -117,21 +119,22 @@ VL_ATTR_COLD static void trace_init(void* voidSelf, VerilatedVcd* tracep, uint32
             "Turning on wave traces requires Verilated::traceEverOn(true) call before time 0.");
     }
     vlSymsp->__Vm_baseCode = code;
-    tracep->scopeEscape(' ');
-    tracep->pushNamePrefix(std::string{vlSymsp->name()} + ' ');
+    tracep->pushPrefix(std::string{vlSymsp->name()}, VerilatedTracePrefixType::SCOPE_MODULE);
+    Vysyx_23060319_top___024root__trace_decl_types(tracep);
     Vysyx_23060319_top___024root__trace_init_top(vlSelf, tracep);
-    tracep->popNamePrefix();
-    tracep->scopeEscape('.');
+    tracep->popPrefix();
 }
 
 VL_ATTR_COLD void Vysyx_23060319_top___024root__trace_register(Vysyx_23060319_top___024root* vlSelf, VerilatedVcd* tracep);
 
-VL_ATTR_COLD void Vysyx_23060319_top::trace(VerilatedVcdC* tfp, int levels, int options) {
-    if (tfp->isOpen()) {
-        vl_fatal(__FILE__, __LINE__, __FILE__,"'Vysyx_23060319_top::trace()' shall not be called after 'VerilatedVcdC::open()'.");
+VL_ATTR_COLD void Vysyx_23060319_top::traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int options) {
+    (void)levels; (void)options;
+    VerilatedVcdC* const stfp = dynamic_cast<VerilatedVcdC*>(tfp);
+    if (VL_UNLIKELY(!stfp)) {
+        vl_fatal(__FILE__, __LINE__, __FILE__,"'Vysyx_23060319_top::trace()' called on non-VerilatedVcdC object;"
+            " use --trace-fst with VerilatedFst object, and --trace with VerilatedVcd object");
     }
-    if (false && levels && options) {}  // Prevent unused
-    tfp->spTrace()->addModel(this);
-    tfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP));
-    Vysyx_23060319_top___024root__trace_register(&(vlSymsp->TOP), tfp->spTrace());
+    stfp->spTrace()->addModel(this);
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP));
+    Vysyx_23060319_top___024root__trace_register(&(vlSymsp->TOP), stfp->spTrace());
 }

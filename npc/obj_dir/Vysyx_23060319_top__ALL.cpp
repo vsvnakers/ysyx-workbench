@@ -11,3 +11,4 @@
 #include "Vysyx_23060319_top___024root__DepSet_h7ce94b86__0__Slow.cpp"
 #include "Vysyx_23060319_top__Syms.cpp"
 #include "Vysyx_23060319_top__Trace__0__Slow.cpp"
+#include "Vysyx_23060319_top__TraceDecls__0__Slow.cpp"

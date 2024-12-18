@@ -8,12 +8,12 @@
 #include "../include/util.h"
 
 #define CONFIG_MBASE 0x80000000
-#define CONFIG_MSIZE 0x80000000
+#define CONFIG_MSIZE 0x8000000
 
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 
 uint8_t* guest_to_host(paddr_t paddr) { 
-    return pmem + paddr - CONFIG_MBASE;
+    return (pmem + paddr - CONFIG_MBASE);
 }
 
 static inline word_t host_read(void *addr, int len) {
@@ -28,7 +28,7 @@ static inline word_t host_read(void *addr, int len) {
 }
 
 static inline bool check_pmem(paddr_t addr) {
-    return addr - CONFIG_MBASE < CONFIG_MSIZE;
+    return (addr >= (uint32_t)0x80000000 && addr <= (uint32_t)0x877fffff);
 }
 
 static void out_of_bound(paddr_t addr) {
@@ -41,7 +41,7 @@ static word_t pmem_read(paddr_t addr, int len) {
 }
 
 // word_t -> uint32_t, sword_t -> int32_t
-extern "C" int pc_read(int pc) {
+extern "C" int pc_read(uint32_t pc) {
     word_t addr = (word_t) pc;
     if(pc == 0) addr = 0x80000000;
     if (likely(check_pmem(pc))) return pmem_read(pc, 4);

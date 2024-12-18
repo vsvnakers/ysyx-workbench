@@ -1,7 +1,7 @@
 // Verilated -*- C++ -*-
 // DESCRIPTION: Verilator output: Symbol table implementation internals
 
-#include "Vysyx_23060319_top__Syms.h"
+#include "Vysyx_23060319_top__pch.h"
 #include "Vysyx_23060319_top.h"
 #include "Vysyx_23060319_top___024root.h"
 
@@ -17,6 +17,8 @@ Vysyx_23060319_top__Syms::Vysyx_23060319_top__Syms(VerilatedContext* contextp, c
     // Setup module instances
     , TOP{this, namep}
 {
+        // Check resources
+        Verilated::stackCheck(78);
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-12);
     _vm_contextp__->timeprecision(-12);
