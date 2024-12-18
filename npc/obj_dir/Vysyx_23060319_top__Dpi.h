@@ -16,6 +16,8 @@ extern "C" {
 
 
     // DPI IMPORTS
+    // DPI import at vsrc/ysyx_23060319_mem_inst.v:22:29
+    extern int ebreak(int inst);
     // DPI import at vsrc/ysyx_23060319_mem_inst.v:21:29
     extern int pc_read(int pc);
 

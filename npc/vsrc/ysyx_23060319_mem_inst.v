@@ -19,10 +19,16 @@ module ysyx_23060319_mem_inst(
 // end
 
 import "DPI-C" function int pc_read(input int pc);
+import "DPI-C" function int ebreak (input int inst); //output类型是修改值
 
     always @(*) begin
         inst_dout = pc_read(inst_addr);
+
+        if(ebreak(inst_dout)) $finish;
+
     end
+
+
 
 endmodule
 /*
@@ -30,8 +36,7 @@ endmodule
     如果 PC 地址是 0x00000004，则 addr[31:2] 是 0x00000001，访问 memory[1]。
     如果 PC 地址是 0x00000008，则 addr[31:2] 是 0x00000002，访问 memory[2]。
 */
-/*-----------------Initialize-------------------*/
-/*----------------------------------------------*/
+
 
 
 

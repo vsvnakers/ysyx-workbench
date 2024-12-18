@@ -32,7 +32,7 @@ VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint --top-module $(TOP_MODULE)
 
 INCLUDE = -I./include
 
-sim:
+sim: clean
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo $(VSRCS)
 	CXX=$(CXX) verilator $(VFLAGS) $(VSRCS) $(CSRCS) \

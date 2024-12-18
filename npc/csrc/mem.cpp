@@ -7,8 +7,8 @@
 #include "../include/macro.h"
 #include "../include/util.h"
 
-#define CONFIG_MBASE 0x80000000
-#define CONFIG_MSIZE 0x8000000
+#define CONFIG_MBASE 0x80000000 // 物理内存的基地址
+#define CONFIG_MSIZE 0x8000000  // 物理内存的大小
 
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 
@@ -41,13 +41,21 @@ static word_t pmem_read(paddr_t addr, int len) {
 }
 
 // word_t -> uint32_t, sword_t -> int32_t
-extern "C" int pc_read(uint32_t pc) {
+extern "C" uint32_t pc_read(uint32_t pc) {
     word_t addr = (word_t) pc;
     if(pc == 0) addr = 0x80000000;
     if (likely(check_pmem(pc))) return pmem_read(pc, 4);
     // Device -> mmio_read();
     out_of_bound(pc);
     return 0x80000000;
+}
+
+extern "C" int ebreak(word_t inst) {
+    if (inst == 0x00100073) {
+        printf("EBREAK detected! Terminating simulation.\n\n");
+        exit(0);
+    }
+    return 0;
 }
 
 

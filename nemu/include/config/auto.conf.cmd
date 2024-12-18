@@ -2,7 +2,7 @@ deps_config := \
 	src/device/Kconfig \
 	src/memory/Kconfig \
 	src/isa/riscv32/Kconfig \
-	/home/ysyx/ysyx-workbench/nemu/Kconfig
+	/home/vs/ysyx-workbench/nemu/Kconfig
 
 include/config/auto.conf: \
 	$(deps_config)

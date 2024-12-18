@@ -7,7 +7,7 @@ commit_message="更新于 $(date +"%Y-%m-%d %H:%M:%S")"
 echo "运行一下 Git 命令："
 echo "1. git add ."
 echo "2. git commit -m \"$commit_message\""
-echo "3. git push origin"
+echo "3. git push origin3, my private ! storage."
 
 # 确保脚本在一个 Git 仓库中运行
 if [ ! -d .git ]; then  # -d 检测目标文件是否存在

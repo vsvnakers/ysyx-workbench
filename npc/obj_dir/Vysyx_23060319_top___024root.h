@@ -63,6 +63,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_23060319_top___024root final : public V
     IData/*31:0*/ ysyx_23060319_top__DOT__data_memory0__DOT__unnamedblk1__DOT__i;
     IData/*31:0*/ ysyx_23060319_top__DOT__m2__DOT__i0__DOT__lut_out;
     IData/*31:0*/ __Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__pc_read__0__Vfuncout;
+    IData/*31:0*/ __Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak__1__Vfuncout;
     IData/*31:0*/ __VdlyVal__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v2;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 32> ysyx_23060319_top__DOT__reg_file0__DOT__rf;

@@ -18,6 +18,18 @@ VL_INLINE_OPT void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top_
     pc_read__Vfuncrtn = pc_read__Vfuncrtn__Vcvt;
 }
 
+extern "C" int ebreak(int inst);
+
+VL_INLINE_OPT void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak_TOP(IData/*31:0*/ inst, IData/*31:0*/ &ebreak__Vfuncrtn) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak_TOP\n"); );
+    // Body
+    int inst__Vcvt;
+    for (size_t inst__Vidx = 0; inst__Vidx < 1; ++inst__Vidx) inst__Vcvt = inst;
+    int ebreak__Vfuncrtn__Vcvt;
+    ebreak__Vfuncrtn__Vcvt = ebreak(inst__Vcvt);
+    ebreak__Vfuncrtn = ebreak__Vfuncrtn__Vcvt;
+}
+
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vysyx_23060319_top___024root___dump_triggers__act(Vysyx_23060319_top___024root* vlSelf);
 #endif  // VL_DEBUG
