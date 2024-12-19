@@ -9,6 +9,11 @@
         "cpu.h": "c",
         "nemu.h": "c",
         "klib-macros.h": "c",
-        "npc.h": "c"
+        "npc.h": "c",
+        "paddr.h": "c",
+        "isa.h": "c",
+        "*.tcc": "cpp",
+        "assert.h": "c",
+        "mem.h": "c"
     }
 }

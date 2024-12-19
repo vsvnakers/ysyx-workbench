@@ -8,12 +8,21 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <getopt.h>
+
+
+#include "macro.h"
+#include "util.h"
+#include "mem.h"
+#include "config.h"
+
 // 自定义类型定义
 typedef uint32_t word_t;     // 32位宽度类型
 typedef int32_t sword_t;     // 32位有符号类型
 typedef uint32_t paddr_t;    // 物理地址类型
 typedef uint32_t vaddr_t;    // 虚拟地址类型
 
-// 宏定义，内存对齐
+void init_log(const char *log_file);
+
 
 #endif  // __COMMON_H__

@@ -1,16 +1,29 @@
 //#include <stdio.h>
 //#include <cstdint>
-#include <cstdio>
-#include <cstdint>
-#include <cassert>
+// #include <cstdio>
+// #include <cstdint>
+// #include <cassert>
 #include "../include/common.h"
-#include "../include/macro.h"
-#include "../include/util.h"
-
-#define CONFIG_MBASE 0x80000000 // 物理内存的基地址
-#define CONFIG_MSIZE 0x8000000  // 物理内存的大小
+// #include "../include/macro.h"
+// #include "../include/util.h"
+// #include "common.h"
+// #include "macro.h"
+// #include "util.h"
 
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
+
+static unsigned long int next = 1;
+
+int rand(void) {
+  // RAND_MAX assumed to be 32767
+  next = next * 1103515245 + 12345;
+  return (unsigned int)(next/65536) % 32768;
+}
+
+void init_mem() {
+    memset(pmem, rand(), CONFIG_MSIZE);
+    Log("physical memory area [0x%08x, 0x%08x]", PMEM_LEFT, PMEM_RIGHT);
+}
 
 uint8_t* guest_to_host(paddr_t paddr) { 
     return (pmem + paddr - CONFIG_MBASE);

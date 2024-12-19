@@ -43,7 +43,6 @@ VM_SUPPORT_FAST += \
 VM_SUPPORT_SLOW += \
 	Vysyx_23060319_top__Syms \
 	Vysyx_23060319_top__Trace__0__Slow \
-	Vysyx_23060319_top__TraceDecls__0__Slow \
 
 # Global classes, need linked once per executable, fast-path, compile with highest optimization
 VM_GLOBAL_FAST += \

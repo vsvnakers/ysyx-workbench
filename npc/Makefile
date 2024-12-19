@@ -36,13 +36,15 @@ sim: clean
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo $(VSRCS)
 	CXX=$(CXX) verilator $(VFLAGS) $(VSRCS) $(CSRCS) \
-	-CFLAGS "$(CFLAGS)" -LDFLAGS "$(LDFLAGS)" \
+	-CFLAGS "$(INCLUDE) $(CFLAGS)" \
+	-LDFLAGS "$(LDFLAGS)" \
 
 
 	
 hello:
 	@echo $(CSRCS)
-	@echo $(HSRCS)		
+	@echo $(HSRCS)	
+	@echo $(INCLUDE)	
 
 wave:
 	./obj_dir/Vtop
