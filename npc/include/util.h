@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <stdio.h>
 #include <stdarg.h>
+#include "common.h"
 
 inline void panic(const char *fmt, ...) {
     va_list args;

@@ -14,6 +14,7 @@
         "isa.h": "c",
         "*.tcc": "cpp",
         "assert.h": "c",
-        "mem.h": "c"
+        "mem.h": "c",
+        "util.h": "c"
     }
 }

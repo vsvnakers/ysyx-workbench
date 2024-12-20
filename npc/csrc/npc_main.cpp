@@ -1,4 +1,4 @@
-#include <../include/common.h>
+#include "../include/common.h"
 
 static char *log_file     = NULL;
 static char *img_file     = NULL;
@@ -10,6 +10,14 @@ char* elf_file = NULL;
 void init_log(const char *log_file);
 void init_mem();
 void init_device();
+void init_npc();
+void init_difftest(char *ref_so_file, long img_size, int port);\
+void init_sdb();
+
+static void welcome() {
+    printf("Welcome to npc!\n");
+}
+
 
 void init_rand(){
     printf("Surprised, function time is not set. Motherfucker\n");
@@ -94,5 +102,14 @@ void npc_init_monitor(int argc, char **argv){
     //IFDEF(CONFIG_DEVICE, init_device());
 
     /* Perform ISA dependent initialization. */
+    init_npc();
 
+    /* Load the image to memory. This will overwrite the built-in image. */
+    long img_size = load_img();
+
+    /* Initialize differential testing. */
+    init_difftest(diff_so_file, img_size, difftest_port);
+
+    /* Initialize the simple debugger. */
+    init_sdb();
 }
