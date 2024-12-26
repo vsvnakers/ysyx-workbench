@@ -1,5 +1,8 @@
 #include "Vysyx_23060319_top.h" // Verilated 顶层模块头文件
 #include "verilated.h"
+#include "../include/common.h"
+
+#include "Vysyx_23060319_top__Dpi.h"
 
 int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);  // 初始化 Verilator

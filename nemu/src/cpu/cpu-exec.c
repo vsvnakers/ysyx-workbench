@@ -26,9 +26,9 @@
 #define MAX_INST_TO_PRINT 10
 
 CPU_state cpu = {};
-uint64_t g_nr_guest_inst = 0;
-static uint64_t g_timer = 0; // unit: us
-static bool g_print_step = false;
+uint64_t g_nr_guest_inst = 0; // 已执行的指令数量。
+static uint64_t g_timer = 0; // unit: us 记录模拟器运行时间。
+static bool g_print_step = false; // 控制是否逐步打印指令日志。
 
 void device_update();
 bool check_wp();

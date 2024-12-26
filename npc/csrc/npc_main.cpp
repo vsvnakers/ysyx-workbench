@@ -14,8 +14,10 @@ void init_npc();
 void init_difftest(char *ref_so_file, long img_size, int port);\
 void init_sdb();
 
+void sdb_set_batch_mode();
+
 static void welcome() {
-    printf("Welcome to npc!\n");
+    printf("\nWelcome to npc!\n");
 }
 
 
@@ -23,9 +25,6 @@ void init_rand(){
     printf("Surprised, function time is not set. Motherfucker\n");
 }
 
-void sdb_set_batch_mode(){ // 批处理模式
-    printf("hi\n");
-}
 
 static long load_img() {
     if (img_file == NULL) {
@@ -102,7 +101,7 @@ void npc_init_monitor(int argc, char **argv){
     //IFDEF(CONFIG_DEVICE, init_device());
 
     /* Perform ISA dependent initialization. */
-    init_npc();
+    init_npc(); // -> init_isa();
 
     /* Load the image to memory. This will overwrite the built-in image. */
     long img_size = load_img();
@@ -112,4 +111,7 @@ void npc_init_monitor(int argc, char **argv){
 
     /* Initialize the simple debugger. */
     init_sdb();
+
+    /* Display welcome message. */
+    welcome();
 }

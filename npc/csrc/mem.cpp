@@ -53,14 +53,33 @@ static word_t pmem_read(paddr_t addr, int len) {
     return ret;
 }
 
+static void pmem_write(paddr_t addr, int len, word_t data) {
+    host_write(guest_to_host(addr), len, data);
+}
+
+word_t paddr_read(paddr_t addr, int len) { // read `len' bytes from the physical address `addr'
+  //IFDEF(CONFIG_MTRACE, display_pread(addr, len));
+  if (likely(check_pmem(addr))) return pmem_read(addr, len);
+  //IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
+  out_of_bound(addr);
+  return 0x80000000;
+}
+
+void paddr_write(paddr_t addr, int len, word_t data) { // write `len' bytes to the physical address `addr'
+  //IFDEF(CONFIG_MTRACE, display_pwrite(addr, len, data));
+  if (likely(check_pmem(addr))) { pmem_write(addr, len, data); return; }
+  //IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
+  out_of_bound(addr);
+}
+
 // word_t -> uint32_t, sword_t -> int32_t
 extern "C" uint32_t pc_read(uint32_t pc) {
     word_t addr = (word_t) pc;
     if(pc == 0) addr = 0x80000000;
-    if (likely(check_pmem(pc))) return pmem_read(pc, 4);
+    return paddr_read(pc, 4);
     // Device -> mmio_read();
-    out_of_bound(pc);
-    return 0x80000000;
+    // out_of_bound(pc);
+    // return 0x80000000;
 }
 
 extern "C" int ebreak(word_t inst) {
