@@ -54,5 +54,8 @@ wave:
 clean:
 	rm -rf obj_dir
 	rm -f wave.vcd
+
+.PHONY: run
+
 include ../Makefile
 #ysyx_23060319_

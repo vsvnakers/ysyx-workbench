@@ -25,11 +25,12 @@ static uint8_t *pmem = NULL;
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 #endif
 
-uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
-paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+uint8_t* guest_to_host(paddr_t paddr) { printf(" guest_to_host: 0x%08x ", paddr);return pmem + paddr - CONFIG_MBASE; }
+paddr_t host_to_guest(uint8_t *haddr) { printf(" host_to_guest: 0x%02d ", *haddr);return haddr - pmem + CONFIG_MBASE; }
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
+  //printf("  ret: 0x%08x\n", ret);
   return ret;
 }
 
@@ -52,7 +53,7 @@ void init_mem() {  // initialize the physical memory
 }
 
 word_t paddr_read(paddr_t addr, int len) { // read `len' bytes from the physical address `addr'
-  IFDEF(CONFIG_MTRACE, display_pread(addr, len));
+  IFDEF(CONFIG_MTRACE, display_pread(addr, len)); //printf("  paddr_read:0x%08x ", addr);
   if (likely(in_pmem(addr))) return pmem_read(addr, len);
   IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
   out_of_bound(addr);

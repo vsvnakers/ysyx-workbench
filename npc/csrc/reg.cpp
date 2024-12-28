@@ -9,7 +9,7 @@ const char *regs[] = {
 
 // 显示所有寄存器的值
 void isa_reg_display() {
-    cpu_read_reg();
+    //cpu_read_reg();
     for (int i = 0; i < ARRLEN(regs); i ++) {
         printf("$%s     \t --->    \t0x%08x\n", regs[i], cpu.gpr[i]);
     }
@@ -18,7 +18,7 @@ void isa_reg_display() {
 // 根据寄存器名称字符串返回对应的寄存器值
 // ISA Register String to Value
 word_t isa_reg_str2val(const char *s, bool *success) {
-    cpu_read_reg();
+    //cpu_read_reg();
     if(!strcmp(s, "$0"))
         {*success = true; return cpu.gpr[0];}
     if(!strcmp(s, "$pc"))

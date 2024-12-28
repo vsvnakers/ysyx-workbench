@@ -12,7 +12,15 @@ static bool g_print_step = false; // 控制是否逐步打印指令日志。
 
 
 // ysyx_23060319_top__DOT__reg_file0__DOT__rf
-   ysyx_23060319_top__DOT__pc
+// ysyx_23060319_top__DOT__pc
+
+static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
+    printf("This is from function trace_and_difftest\n");
+}
+
+void isa_exec_once(Decode *s) {
+    printf("hi isa_exec_once\n");
+}
 
 
 static void exec_once(Decode *s, vaddr_t pc) {
@@ -22,34 +30,43 @@ static void exec_once(Decode *s, vaddr_t pc) {
     // --- CONFIG_ITRACE ---
 }
 
-void cpu_read_reg() {
-    cpu.pc = top->rootp->ysyx_23060319_top__DOT__pc;
-    for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
-        cpu.gpr[i] = top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i];
-    }
-    // for (int i = 0; i < ARRLEN(cpu.csr); i ++) { // 还未加入csr
-    //     cpu.csr[i] = top->rootp->
-    // }
-}
+// void cpu_read_reg() {
+//     cpu.pc = top->rootp->ysyx_23060319_top__DOT__pc;
+//     for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
+//         cpu.gpr[i] = top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i];
+//     }
+//     // for (int i = 0; i < ARRLEN(cpu.csr); i ++) { // 还未加入csr
+//     //     cpu.csr[i] = top->rootp->
+//     // }
+// }
 
-void cpu_write_reg() {
-    top->rootp->ysyx_23060319_top__DOT__pc = cpu.pc;
-    for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
-        top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i] = cpu.gpr[i];
-    }
-}
+// void cpu_write_reg() {
+//     top->rootp->ysyx_23060319_top__DOT__pc = cpu.pc;
+//     for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
+//         top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i] = cpu.gpr[i];
+//     }
+// }
 
 static void execute(uint64_t n) {
     Decode s;
     for(; n > 0; n --) {
+        g_nr_guest_inst ++;
         printf(" %d hello\n", n);
         exec_once(&s, cpu.pc);
+        trace_and_difftest(&s, cpu.pc);
+        if (npc_state.state != NPC_RUNNING) break;
     }
-
 }
 
-static void statistic() {
+// 统计程序的运行时间和执行的指令数量。
+static void statistic() { 
     printf("hi, this is function statistic\n");
+}
+
+// 当断言失败时，输出错误信息，显示寄存器状态，并记录执行统计信息
+void assert_fail_msg() {
+    isa_reg_display();
+    statistic();
 }
 
 /* Simulate how the CPU works. */
