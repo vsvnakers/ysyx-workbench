@@ -14,7 +14,7 @@ enum { NPC_RUNNING, NPC_STOP, NPC_END, NPC_ABORT, NPC_QUIT };
 
 typedef struct {
   int state;
-  vaddr_t halt_pc;   // 表示模拟器终止时的程序计数器
+  uint32_t halt_pc;   // 表示模拟器终止时的程序计数器
   uint32_t halt_ret; // 表示程序终止时的返回码
 } NPCState;
 
@@ -22,32 +22,32 @@ extern NPCState npc_state;
 
 
 
-inline void panic(const char *fmt, ...) {
-    va_list args;
-    va_start(args, fmt);
-    vfprintf(stderr, fmt, args);
-    va_end(args);
-    abort();
-}
+// inline void panic(const char *fmt, ...) {
+//     va_list args;
+//     va_start(args, fmt);
+//     vfprintf(stderr, fmt, args);
+//     va_end(args);
+//     abort();
+// }
 
-void Log(const char *fmt, ...) {
-    va_list args;
-    va_start(args, fmt);
-    vprintf(fmt, args);  // 格式化输出到标准输出
-    printf("\n");
-    va_end(args);
-}
+// inline void Log(const char *fmt, ...) {
+//     va_list args;
+//     va_start(args, fmt);
+//     vprintf(fmt, args);  // 格式化输出到标准输出
+//     printf("\n");
+//     va_end(args);
+// }
 
-void Assert(int condition, const char *fmt, ...) {
-    if (!condition) {
-        va_list args;
-        va_start(args, fmt);
-        vfprintf(stderr, fmt, args); // 打印错误信息到标准错误输出
-        fprintf(stderr, "\n");
-        va_end(args);
-        exit(EXIT_FAILURE); // 终止程序
-    }
-}
+// inline void Assert(int condition, const char *fmt, ...) {
+//     if (!condition) {
+//         va_list args;
+//         va_start(args, fmt);
+//         vfprintf(stderr, fmt, args); // 打印错误信息到标准错误输出
+//         fprintf(stderr, "\n");
+//         va_end(args);
+//         exit(EXIT_FAILURE); // 终止程序
+//     }
+// }
 
 // ----------- log ----------- ANSI转义码
  

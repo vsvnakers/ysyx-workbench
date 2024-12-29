@@ -40,6 +40,16 @@ static inline word_t host_read(void *addr, int len) {
   }
 }
 
+static inline void host_write(void *addr, int len, word_t data) {
+  switch (len) {
+    case 1: *(uint8_t  *)addr = data; return;
+    case 2: *(uint16_t *)addr = data; return;
+    case 4: *(uint32_t *)addr = data; return;
+    IFDEF(CONFIG_ISA64, case 8: *(uint64_t *)addr = data; return);
+    IFDEF(CONFIG_RT_CHECK, default: assert(0));
+  }
+}
+
 static inline bool check_pmem(paddr_t addr) {
     return (addr >= (uint32_t)0x80000000 && addr <= (uint32_t)0x877fffff);
 }

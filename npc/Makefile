@@ -32,13 +32,15 @@ VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint --top-module $(TOP_MODULE)
 
 INCLUDE = -I./include
 
+
+
 sim: clean
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo $(VSRCS)
 	CXX=$(CXX) verilator $(VFLAGS) $(VSRCS) $(CSRCS) \
 	-CFLAGS "$(INCLUDE) $(CFLAGS)" \
 	-LDFLAGS "$(LDFLAGS)" \
-
+	@ctags -R -u
 
 	
 hello:
@@ -54,8 +56,9 @@ wave:
 clean:
 	rm -rf obj_dir
 	rm -f wave.vcd
+	rm -rf $(BUILD_DIR)
 
-.PHONY: run
 
+include $(NPC_HOME)/scripts/native.mk
 include ../Makefile
 #ysyx_23060319_

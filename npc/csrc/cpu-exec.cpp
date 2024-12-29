@@ -1,5 +1,7 @@
 #include "../include/common.h"
-#include "Vysyx_23060319_top__024root.h"
+#include <inttypes.h>  // 提供 PRIx64 和 PRIx32 的定义
+
+//#include "Vysyx_23060319_top__024root.h"
 
 // Maximum number of instructions to print
 #define MAX_INST_TO_PRINT 10
@@ -19,6 +21,7 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 }
 
 void isa_exec_once(Decode *s) {
+    s->dnpc = 0;
     printf("hi isa_exec_once\n");
 }
 
@@ -51,7 +54,7 @@ static void execute(uint64_t n) {
     Decode s;
     for(; n > 0; n --) {
         g_nr_guest_inst ++;
-        printf(" %d hello\n", n);
+        printf(" %ld hello\n", n);
         exec_once(&s, cpu.pc);
         trace_and_difftest(&s, cpu.pc);
         if (npc_state.state != NPC_RUNNING) break;
@@ -91,7 +94,7 @@ void cpu_exec(uint64_t n) {
         case NPC_RUNNING: npc_state.state = NPC_STOP; break;
 
         case NPC_END: case NPC_ABORT:
-            Log("npc: %s at pc = " FMT_WORD,
+            Log("npc: %s at pc = " FMT_WORD, 
                 (npc_state.state == NPC_ABORT ? ANSI_FMT("ABORT", ANSI_FG_RED) :
                  (npc_state.halt_ret == 0 ? ANSI_FMT("HIT GOOD TRAP", ANSI_FG_GREEN) :
                   ANSI_FMT("HIT BAD TRAP", ANSI_FG_RED))),

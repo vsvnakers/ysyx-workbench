@@ -4,7 +4,8 @@
 #include "common.h"
 
 typedef uint32_t word_t; // or the appropriate type definition
-
+typedef uint32_t paddr_t; 
+typedef uint32_t vaddr_t; 
 #define CONFIG_PC_RESET_OFFSET 0x0
 
 #define PMEM_LEFT  ((paddr_t)CONFIG_MBASE)

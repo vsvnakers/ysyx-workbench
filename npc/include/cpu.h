@@ -37,6 +37,6 @@ void cpu_write_reg();
 
 // exec
 struct Decode;
-int isa_exec_once(struct Decode *s);
+void isa_exec_once(struct Decode *s);
 
 #endif
