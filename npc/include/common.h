@@ -10,7 +10,6 @@
 
 #include <getopt.h>
 
-
 #include "macro.h"
 #include "util.h"
 #include "mem.h"
@@ -20,15 +19,17 @@
 #include "debug.h"
 
 // 自定义类型定义
-typedef uint32_t word_t;     // 32位宽度类型
-typedef int32_t sword_t;     // 32位有符号类型
-typedef uint32_t paddr_t;    // 物理地址类型
-typedef uint32_t vaddr_t;    // 虚拟地址类型
-typedef word_t vaddr_t; 
+typedef uint32_t word_t;  // 32位宽度类型
+typedef int32_t sword_t;  // 32位有符号类型
+typedef uint32_t paddr_t; // 物理地址类型
+typedef uint32_t vaddr_t; // 虚拟地址类型
+typedef word_t vaddr_t;
 
 #define FMT_WORD MUXDEF(CONFIG_ISA64, "0x%016" PRIx64, "0x%08" PRIx32)
 
 void init_log(const char *log_file);
 
+int is_exit_status_bad();
+void npc_init_monitor();
 
-#endif  // __COMMON_H__
+#endif // __COMMON_H__

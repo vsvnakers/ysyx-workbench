@@ -1,33 +1,35 @@
 #include "../include/common.h"
 
-static char *log_file     = NULL;
-static char *img_file     = NULL;
+static char *log_file = NULL;
+static char *img_file = NULL;
 static char *diff_so_file = NULL;
-static int difftest_port  = 1234;
+static int difftest_port = 1234;
 
-char* elf_file = NULL; 
+char *elf_file = NULL;
 
 void init_log(const char *log_file);
 void init_mem();
 void init_device();
 void init_npc();
-void init_difftest(char *ref_so_file, long img_size, int port);\
+void init_difftest(char *ref_so_file, long img_size, int port);
 void init_sdb();
 
 void sdb_set_batch_mode();
 
-static void welcome() {
+static void welcome()
+{
     printf("\nWelcome to npc!\n");
 }
 
-
-void init_rand(){
+void init_rand()
+{
     printf("Surprised, function time is not set. Motherfucker\n");
 }
 
-
-static long load_img() {
-    if (img_file == NULL) {
+static long load_img()
+{
+    if (img_file == NULL)
+    {
         Log("No image is given. Use the dafault build-in image.");
         return 4096;
     }
@@ -48,43 +50,57 @@ static long load_img() {
     return size;
 }
 
-static int parse_args(int argc, char ** argv){
+static int parse_args(int argc, char **argv)
+{
     const struct option table[] = {
-        {"batch"    , no_argument      , NULL, 'b'},
-        {"log"      , required_argument, NULL, 'l'},
-        {"diff"     , required_argument, NULL, 'd'},
-        {"port"     , required_argument, NULL, 'p'},
-        {"help"     , no_argument      , NULL, 'h'},
-        {"elf"      , required_argument, NULL, 'e'},
-        {0          , 0                , NULL,  0 },
+        {"batch", no_argument, NULL, 'b'},
+        {"log", required_argument, NULL, 'l'},
+        {"diff", required_argument, NULL, 'd'},
+        {"port", required_argument, NULL, 'p'},
+        {"help", no_argument, NULL, 'h'},
+        {"elf", required_argument, NULL, 'e'},
+        {0, 0, NULL, 0},
     };
     int o;
-    while ( (o = getopt_long(argc, argv, "-bhl:d:p:", table, NULL)) != -1) {
-        switch (o) {
-            case 'b': sdb_set_batch_mode();                 break;
-            case 'l': log_file = optarg;                    break;
-            case 'd': diff_so_file = optarg;                break;
-            case 'p': sscanf(optarg, "%d", &difftest_port); break;
-            case 'e': elf_file = optarg;                    break;        
-            case  1 : img_file = optarg;                    break;
-            default:
-                printf("Usage: %s [OPTION...] IMAGE [args]\n\n", argv[0]);
-                printf("\t-b,--batch              run with batch mode\n");
-                printf("\t-l,--log=FILE           output log to FILE\n");
-                printf("\t-d,--diff=REF_SO        run DiffTest with reference REF_SO\n");
-                printf("\t-p,--port=PORT          run DiffTest with port PORT\n");
-                printf("\t-e,--elf=FILE           elf file to be parsed\n");
-                printf("\n");
-                exit(0);
+    while ((o = getopt_long(argc, argv, "-bhl:d:p:", table, NULL)) != -1)
+    {
+        switch (o)
+        {
+        case 'b':
+            sdb_set_batch_mode();
+            break;
+        case 'l':
+            log_file = optarg;
+            break;
+        case 'd':
+            diff_so_file = optarg;
+            break;
+        case 'p':
+            sscanf(optarg, "%d", &difftest_port);
+            break;
+        case 'e':
+            elf_file = optarg;
+            break;
+        case 1:
+            img_file = optarg;
+            break;
+        default:
+            printf("Usage: %s [OPTION...] IMAGE [args]\n\n", argv[0]);
+            printf("\t-b,--batch              run with batch mode\n");
+            printf("\t-l,--log=FILE           output log to FILE\n");
+            printf("\t-d,--diff=REF_SO        run DiffTest with reference REF_SO\n");
+            printf("\t-p,--port=PORT          run DiffTest with port PORT\n");
+            printf("\t-e,--elf=FILE           elf file to be parsed\n");
+            printf("\n");
+            exit(0);
         }
     }
     return 0;
 }
 
+void npc_init_monitor(int argc, char **argv)
+{
 
-
-void npc_init_monitor(int argc, char **argv){
-    
     /* Parse arguments. */
     parse_args(argc, argv);
 
@@ -95,10 +111,10 @@ void npc_init_monitor(int argc, char **argv){
     init_log(log_file);
 
     /* Initialize memory. */
-    init_mem(); 
+    init_mem();
 
     /* Initialize devices. */
-    //IFDEF(CONFIG_DEVICE, init_device());
+    // IFDEF(CONFIG_DEVICE, init_device());
 
     /* Perform ISA dependent initialization. */
     init_npc(); // -> init_isa();
@@ -107,7 +123,7 @@ void npc_init_monitor(int argc, char **argv){
     long img_size = load_img();
 
     /* Initialize differential testing. */
-    //init_difftest(diff_so_file, img_size, difftest_port);
+    // init_difftest(diff_so_file, img_size, difftest_port);
 
     /* Initialize the simple debugger. */
     init_sdb();

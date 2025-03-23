@@ -4,7 +4,10 @@
 
 static int is_batch_mode = false;
 
-void init_regex();
+void init_regex()
+{
+  printf("init_regex \n \n");
+}
 
 // static char* rl_gets() {
 //   static char *line_read = NULL;
@@ -23,16 +26,16 @@ void init_regex();
 //   return line_read;
 // }
 
-
-void sdb_set_batch_mode() {
+void sdb_set_batch_mode()
+{
   is_batch_mode = true;
 }
 
-
-void init_sdb() {
+void init_sdb()
+{
   /* Compile the regular expressions. */
   init_regex();
 
-//   /* Initialize the watchpoint pool. */
-//   init_wp_pool();
+  //   /* Initialize the watchpoint pool. */
+  //   init_wp_pool();
 }

@@ -1,6 +1,8 @@
 all:
 	@echo "Write this Makefile by your self."
 
+VERILATOR = verilator
+
 CROSS_COMPILE := riscv64-unknown-elf
 CXX := $(CROSS_COMPILE)-g++
 CC  := $(CROSS_COMPILE)-gcc
@@ -32,15 +34,21 @@ VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint --top-module $(TOP_MODULE)
 
 INCLUDE = -I./include
 
-
+# sim: clean
+# 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
+# 	@echo $(VSRCS)
+# 	CXX=$(CXX) verilator $(VFLAGS) $(VSRCS) $(CSRCS) \
+# 	-CFLAGS "$(INCLUDE) $(CFLAGS)" \
+# 	-LDFLAGS "$(LDFLAGS)" \
 
 sim: clean
-	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
-	@echo $(VSRCS)
-	CXX=$(CXX) verilator $(VFLAGS) $(VSRCS) $(CSRCS) \
-	-CFLAGS "$(INCLUDE) $(CFLAGS)" \
-	-LDFLAGS "$(LDFLAGS)" \
-	@ctags -R -u
+	$(call git_commit, "sim RTL")
+	@$(VERILATOR) $(VFLAGS) $(CSRCS) $(VSRCS)
+	make -C obj_dir -f Vysyx_23060319_top.mk
+
+ppt: sim
+	obj_dir/Vysyx_23060319_top
+
 
 	
 hello:
@@ -60,5 +68,5 @@ clean:
 
 
 include $(NPC_HOME)/scripts/native.mk
-include ../Makefile
+#include ../Makefile
 #ysyx_23060319_
