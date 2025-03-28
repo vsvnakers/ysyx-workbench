@@ -132,7 +132,7 @@ bool check_wp()
   {
     bool suc = true;
     word_t new = expr(p->expre, &suc);
-    if(p->value != new)//*  if the value of watchpoint is changed
+    if(p->value != new) //*  if the value of watchpoint is changed
     {
       printf("Watchpoint %d: %s\n", p->NO, p->expre);
       printf("  Old value = %d\n", p->value);

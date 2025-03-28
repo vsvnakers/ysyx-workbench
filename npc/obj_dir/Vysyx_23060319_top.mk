@@ -35,14 +35,17 @@ VM_PREFIX = Vysyx_23060319_top
 VM_MODPREFIX = Vysyx_23060319_top
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
+	-I./include -O2 -MMD -Wall -Werror -I/home/ysyx/ysyx-workbench/npc/include -Wall --std=c++14 -O2  \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
+	-O2 -L/usr/lib -L/usr/lib/llvm-14 -lreadline -ltinfo -static \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
 	cpu-exec \
 	device \
+	expr \
 	init \
 	log \
 	main \
@@ -52,6 +55,7 @@ VM_USER_CLASSES = \
 	sdb \
 	state \
 	vaddr \
+	watchpoint \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
@@ -71,6 +75,8 @@ cpu-exec.o: ./csrc/cpu-exec.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 device.o: ./csrc/device.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+expr.o: ./csrc/expr.cpp
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 init.o: ./csrc/init.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 log.o: ./csrc/log.cpp
@@ -88,6 +94,8 @@ sdb.o: ./csrc/sdb.cpp
 state.o: ./csrc/state.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 vaddr.o: ./csrc/vaddr.cpp
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+watchpoint.o: ./csrc/watchpoint.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 
 ### Link rules... (from --exe)

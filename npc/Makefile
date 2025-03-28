@@ -29,7 +29,7 @@ CFLAGS += -Wall --std=c++14 -O2
 #CFLAGS += -DVL_DEBUG=1
 
 #LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -static
-LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -static
+LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -ltinfo -static
 VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint --top-module $(TOP_MODULE)
 
 INCLUDE = -I./include
@@ -43,8 +43,11 @@ INCLUDE = -I./include
 
 sim: clean
 	$(call git_commit, "sim RTL")
-	@$(VERILATOR) $(VFLAGS) $(CSRCS) $(VSRCS)
+	@$(VERILATOR) $(VFLAGS) $(CSRCS) $(VSRCS) \
+		-CFLAGS "$(INCLUDE) $(CFLAGS)" \
+		-LDFLAGS "$(LDFLAGS)"
 	make -C obj_dir -f Vysyx_23060319_top.mk
+
 
 ppt: sim
 	obj_dir/Vysyx_23060319_top

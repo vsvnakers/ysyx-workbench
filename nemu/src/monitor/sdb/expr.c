@@ -327,9 +327,6 @@ word_t expr(char *e, bool *success) {
       tokens[i].type = TK_NUM;
       sprintf(tokens[i].str, "%d", hex_val);
     }  
-
-
-
   }
 
   return eval(0, nr_token -1);

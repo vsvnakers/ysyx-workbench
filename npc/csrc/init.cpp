@@ -19,8 +19,6 @@ static void restart()
 
 void init_npc()
 {
-  printf("Init_npc is not finished yet\n");
-
   /* Load built-in image. */
   memcpy(guest_to_host(RESET_VECTOR), img, sizeof(img));
 

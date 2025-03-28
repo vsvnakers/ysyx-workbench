@@ -15,10 +15,19 @@ void init_difftest(char *ref_so_file, long img_size, int port);
 void init_sdb();
 
 void sdb_set_batch_mode();
+void sdb_mainloop();
 
 static void welcome()
 {
-    printf("\nWelcome to npc!\n");
+  printf("\nWelcome to npc!\n");
+  Log("Trace: %s", MUXDEF(CONFIG_TRACE, ANSI_FMT("ON", ANSI_FG_GREEN), ANSI_FMT("OFF", ANSI_FG_RED)));
+  IFDEF(CONFIG_TRACE, Log("If trace is enabled, a log file will be generated "
+        "to record the trace. This may lead to a large log file. "
+        "If it is not necessary, you can disable it in menuconfig"));
+  Log("Build time: %s, %s", __TIME__, __DATE__);
+  printf("Welcome to %s-NPC!\n", ANSI_FMT(str(RISCV-32), ANSI_FG_YELLOW ANSI_BG_RED));
+  printf("For help, type \"help\"\n");
+  assert(1);
 }
 
 void init_rand()
@@ -111,23 +120,25 @@ void npc_init_monitor(int argc, char **argv)
     init_log(log_file);
 
     /* Initialize memory. */
-    init_mem();
+    init_mem(); 
 
     /* Initialize devices. */
     // IFDEF(CONFIG_DEVICE, init_device());
 
-    /* Perform ISA dependent initialization. */
-    init_npc(); // -> init_isa();
+    /* Perform ISA dependent initialization. */ // TODO: maybe verilating here
+    init_npc(); // -> init_isa(); 
 
     /* Load the image to memory. This will overwrite the built-in image. */
     long img_size = load_img();
 
-    /* Initialize differential testing. */
+    /* Initialize differential testing. */ // TODO
     // init_difftest(diff_so_file, img_size, difftest_port);
 
-    /* Initialize the simple debugger. */
+    /* Initialize the simple debugger. */ // TODO
     init_sdb();
 
     /* Display welcome message. */
     welcome();
+
+    sdb_mainloop();
 }

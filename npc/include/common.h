@@ -17,6 +17,7 @@
 #include "cpu.h"
 #include "ifetch.h"
 #include "debug.h"
+#include "sdb.h"
 
 // 自定义类型定义
 typedef uint32_t word_t;  // 32位宽度类型

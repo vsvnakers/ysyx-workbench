@@ -17,6 +17,7 @@
         "mem.h": "c",
         "util.h": "c",
         "readline.h": "c",
-        "stdint.h": "c"
+        "stdint.h": "c",
+        "sdb.h": "c"
     }
 }

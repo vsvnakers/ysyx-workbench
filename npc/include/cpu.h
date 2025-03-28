@@ -35,6 +35,7 @@ word_t isa_reg_str2val(const char *name, bool *success);
 void cpu_read_reg();
 void cpu_write_reg();
 
+void cpu_exec(uint64_t n);
 // exec
 struct Decode;
 void isa_exec_once(struct Decode *s);
