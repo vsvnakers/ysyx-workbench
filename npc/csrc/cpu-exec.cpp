@@ -1,8 +1,9 @@
 #include "../include/common.h"
 #include <inttypes.h>  // 提供 PRIx64 和 PRIx32 的定义
 
-//#include "Vysyx_23060319_top__024root.h"
 
+#include "Vysyx_23060319_top.h"
+#include "Vysyx_23060319_top___024root.h"
 // Maximum number of instructions to print
 #define MAX_INST_TO_PRINT 10
 
@@ -11,6 +12,7 @@ riscv32_NPC_STATE cpu = {};
 uint64_t g_nr_guest_inst = 0;     // 已执行的指令数量。
 
 static bool g_print_step = false; // 控制是否逐步打印指令日志。
+extern Vysyx_23060319_top *top;
 
 
 // ysyx_23060319_top__DOT__reg_file0__DOT__rf
@@ -42,13 +44,20 @@ static void exec_once(Decode *s, vaddr_t pc) {
 //     //     cpu.csr[i] = top->rootp->
 //     // }
 // }
+void cpu_read_reg() {
+    cpu.pc = top->rootp->ysyx_23060319_top__DOT__pc;
+    for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
+        cpu.gpr[i] = top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i];
+    }
+    printf("cpu get Verilated reg\n");
+}
 
-// void cpu_write_reg() {
-//     top->rootp->ysyx_23060319_top__DOT__pc = cpu.pc;
-//     for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
-//         top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i] = cpu.gpr[i];
-//     }
-// }
+void cpu_write_reg() {
+    top->rootp->ysyx_23060319_top__DOT__pc = cpu.pc;
+    for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
+        top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i] = cpu.gpr[i];
+    }
+}
 
 static void execute(uint64_t n) {
     Decode s;

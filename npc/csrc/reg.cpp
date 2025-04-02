@@ -9,7 +9,8 @@ const char *regs[] = {
 
 // 显示所有寄存器的值
 void isa_reg_display() {
-    //cpu_read_reg();
+    printf("=================REGS=================\n");
+    cpu_read_reg();
     for (int i = 0; i < ARRLEN(regs); i ++) {
         printf("$%s     \t --->    \t0x%08x\n", regs[i], cpu.gpr[i]);
     }

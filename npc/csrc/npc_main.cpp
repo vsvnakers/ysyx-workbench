@@ -59,7 +59,7 @@ static long load_img()
     return size;
 }
 
-static int parse_args(int argc, char **argv)
+ int parse_args(int argc, char **argv)
 {
     const struct option table[] = {
         {"batch", no_argument, NULL, 'b'},

@@ -31,6 +31,18 @@ typedef word_t vaddr_t;
 void init_log(const char *log_file);
 
 int is_exit_status_bad();
-void npc_init_monitor();
+void npc_init_monitor(int argc, char **argv);
+
+int parse_args(int argc, char **argv);
+void init_rand();
+void init_log(const char *log_file);
+void init_mem();
+
+void init_npc();
+void init_sdb();
+
+void sdb_mainloop();
+
+int is_exit_status_bad();
 
 #endif // __COMMON_H__
