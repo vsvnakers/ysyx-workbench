@@ -442,9 +442,8 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                >> 0x14U)))));
                             vlSelf->ysyx_23060319_top__DOT__imm 
                                 = ((0x1fffffU & vlSelf->ysyx_23060319_top__DOT__imm) 
-                                   | ((- (IData)((1U 
-                                                  & (vlSelf->ysyx_23060319_top__DOT__imm 
-                                                     >> 0x14U)))) 
+                                   | ((- (IData)((vlSelf->ysyx_23060319_top__DOT__imm 
+                                                  >> 0x1fU))) 
                                       << 0x15U));
                         } else {
                             vlSelf->ysyx_23060319_top__DOT__imm = 0U;

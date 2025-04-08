@@ -49,8 +49,8 @@ sim: clean
 	make -C obj_dir -f Vysyx_23060319_top.mk
 
 
-ppt: sim
-	obj_dir/Vysyx_23060319_top
+run: sim
+	obj_dir/Vysyx_23060319_top $(IMG)
 
 
 	
@@ -70,6 +70,6 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 
-include $(NPC_HOME)/scripts/native.mk
+# include $(NPC_HOME)/scripts/native.mk
 #include ../Makefile
 #ysyx_23060319_

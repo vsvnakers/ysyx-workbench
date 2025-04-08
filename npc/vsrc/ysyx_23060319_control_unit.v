@@ -146,6 +146,7 @@ always @(*) begin
             mux3     = 2'b11;
         end
         7'b1101111: begin   // J-type (jal)
+        // TODO
             do_JUMP  = 1;
             RegWrite = 1;
             MemRead  = 0;

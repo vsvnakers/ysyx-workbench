@@ -19,35 +19,34 @@ extern Vysyx_23060319_top *top;
 // ysyx_23060319_top__DOT__pc
 
 void single_cycle() {
-    top->clk = 0; top.eval(); // 下降沿
+    top->clk = 1; top->eval(); // 下降沿
 
-    top->clk = 1; top.eval(); // 上升沿
+    top->clk = 0; top->eval(); // 上升沿
+    cpu_read_reg();
 }
 
-static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
-    printf("This is from function trace_and_difftest\n");
-}
+// static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
+//     printf("This is from function trace_and_difftest\n");
+// }
 
 void isa_exec_once(Decode *s) {
     s->dnpc = 0;
     printf("hi isa_exec_once\n");
 }
 
+// static void exec_once(Decode *s, vaddr_t pc) {
 
-static void exec_once(Decode *s, vaddr_t pc) {
-
-    s->pc = pc; s->snpc = pc;
-    isa_exec_once(s); // change s->snpc
-    cpu.pc = s->dnpc;
-    // --- CONFIG_ITRACE ---
-}
+//     s->pc = pc; s->snpc = pc;
+//     isa_exec_once(s); // change s->snpc
+//     cpu.pc = s->dnpc;
+//     // --- CONFIG_ITRACE ---
+// }
 
 void cpu_read_reg() {
     cpu.pc = top->rootp->ysyx_23060319_top__DOT__pc;
     for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
         cpu.gpr[i] = top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i];
     }
-    printf("cpu get Verilated reg\n");
 }
 
 void cpu_write_reg() {
@@ -61,11 +60,10 @@ static void execute(uint64_t n) {
     Decode s;
     for(; n > 0; n --) {
         g_nr_guest_inst ++;
-        printf(" %ld hello\n", n);
         //exec_once(&s, cpu.pc);
         single_cycle(); // 执行一个时钟周期
         cpu_read_reg(); // 读取寄存器状态
-        trace_and_difftest(&s, cpu.pc);
+        // trace_and_difftest(&s, cpu.pc);
         if (npc_state.state != NPC_RUNNING) break;
     }
 }
@@ -93,7 +91,6 @@ void cpu_exec(uint64_t n) {
     }
 
     // uint64_t time_start = get_time();
-
     execute(n);
 
     // uint64_t timer_end = get_time();
@@ -114,9 +111,14 @@ void cpu_exec(uint64_t n) {
 }
 
 void reset(uint n) {
-    top.rst = 1; // 复位信号置高
-
-    top.rst = 0; // 复位信号置低
+    printf("Resetting the NPC...\n");
+    for (int i = 0; i < n; i ++) {
+        top->rst = 1; // 复位信号置高
+        top->rst = 0; // 复位信号置低
+    }
+    top->clk = 0; // 时钟信号置低
+    cpu_write_reg();
+    printf("pc = 0x%08x\n", top->rootp->ysyx_23060319_top__DOT__pc);
 }
 
 

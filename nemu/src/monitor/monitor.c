@@ -105,41 +105,33 @@ void init_monitor(int argc, char *argv[]) {
 
   /* Parse arguments. */
   parse_args(argc, argv);
-  printf("call function: parse_args\n");
 
   /*Initialize elf*/
   //parse_elf(elf_file);
 
   /* Set random seed. */
   init_rand();
-  printf("call function: init_rand\n");
 
   /* Open the log file. */
   init_log(log_file);
-  printf("call function: init_log\n");
 
   /* Initialize memory. */
   init_mem();
-  printf("call function: init_mem\n");
 
   /* Initialize devices. */
   IFDEF(CONFIG_DEVICE, init_device());
 
   /* Perform ISA dependent initialization. */
   init_isa();
-  printf("call function: init_isa\n");
 
   /* Load the image to memory. This will overwrite the built-in image. */
   long img_size = load_img();
-  printf("call function: img_siz\n");
 
   /* Initialize differential testing. */
   init_difftest(diff_so_file, img_size, difftest_port);
-  printf("call function: init_difftest\n");
 
   /* Initialize the simple debugger. */
   init_sdb();
-  printf("call function: init_sdb\n");
 
 #ifndef CONFIG_ISA_loongarch32r
   IFDEF(CONFIG_ITRACE, init_disasm(

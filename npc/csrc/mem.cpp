@@ -55,7 +55,7 @@ static inline bool check_pmem(paddr_t addr) {
 }
 
 static void out_of_bound(paddr_t addr) {
-    panic("Error: \naddress = 0x%08x, pc = 0x%08x", addr, 0 );
+    panic("Error: \naddress = 0x%08x, pc = 0x%08x", addr, cpu.pc );
 }
 
 static word_t pmem_read(paddr_t addr, int len) {
@@ -94,8 +94,10 @@ extern "C" uint32_t pc_read(uint32_t pc) {
 
 extern "C" int ebreak(word_t inst) {
     if (inst == 0x00100073) {
-        printf("EBREAK detected! Terminating simulation.\n\n");
-        exit(0);
+        printf("EBREAK detected! Terminating simulation.\n");
+        npc_state.state = NPC_STOP;
+        
+        //exit(0);
     }
     return 0;
 }

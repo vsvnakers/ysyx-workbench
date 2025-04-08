@@ -56,7 +56,6 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->pc = pc; printf("s->pc: 0x%08x  ", s->pc);
   s->snpc = pc; 
   isa_exec_once(s); //change s->snpc 
-  printf("s-dnpc: 0x%08x\n", s->dnpc);
   cpu.pc = s->dnpc;
 #ifdef CONFIG_ITRACE             /////////////////////////////////////////////////////////////////////
   char *p = s->logbuf;

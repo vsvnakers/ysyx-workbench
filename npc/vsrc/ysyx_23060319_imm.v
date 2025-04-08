@@ -31,11 +31,12 @@ always@(*)
                 inst_out[31:12]      = {20{inst_out[31]}};   ///扩展位///
             end
             7'b1101111      :begin // `inst_J_jal  
+
                 inst_out[20]         = inst[31];
                 inst_out[10:1]       = inst[30:21];
                 inst_out[11]         = inst[20];              
                 inst_out[19:12]      = inst[20:13];
-                inst_out[31:21]      = {11{inst_out[20]}};   ///扩展位///
+                inst_out[31:21]      = {11{inst_out[31]}};   ///扩展位///
             end
             7'b1100111      :begin // `inst_I_Jump 
                 inst_out[11:0]       = inst[31:20];

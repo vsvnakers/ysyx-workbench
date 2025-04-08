@@ -35,11 +35,11 @@ VM_PREFIX = Vysyx_23060319_top
 VM_MODPREFIX = Vysyx_23060319_top
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
-	-I./include -O2 -MMD -Wall -Werror -I/home/ysyx/ysyx-workbench/npc/include -Wall --std=c++14 -O2  \
+	-I./include -Wall --std=c++14 -O2  \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
-	-O2 -L/usr/lib -L/usr/lib/llvm-14 -lreadline -ltinfo -static \
+	-L/usr/lib -L/usr/lib/llvm-14 -lreadline -ltinfo -static \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
