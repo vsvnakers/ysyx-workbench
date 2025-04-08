@@ -40,4 +40,7 @@ void cpu_exec(uint64_t n);
 struct Decode;
 void isa_exec_once(struct Decode *s);
 
+// reset
+void reset(uint n);
+
 #endif

@@ -6,15 +6,12 @@
 
 Vysyx_23060319_top *top = nullptr;
 
-
+void npc_init_monitor(int argc, char **argv);
 
 
 int main(int argc, char **argv)
 {
     printf("=============NPC-Initializing=============\n");
-    parse_args(argc, argv);
-    init_rand();
-    init_mem();
 
     VerilatedContext *contextp = new VerilatedContext; // 创建 Verilator 上下文
 
@@ -22,15 +19,14 @@ int main(int argc, char **argv)
     contextp->commandArgs(argc, argv);               // 设置命令行参数
 
     top = new Vysyx_23060319_top{contextp}; // 实例化顶层模块
-    
-    init_npc();
 
-    init_sdb(); // 初始化 SDB
+    npc_init_monitor(argc, argv); // 初始化监视器
+
+    reset(10);
 
     printf("=============NPC_VERILOG-Running=============\n");
     
     sdb_mainloop();
-
     
     // Verilated::commandArgs(argc, argv);               // 初始化 Verilator
     // Vysyx_23060319_top *top = new Vysyx_23060319_top; // 实例化顶层模块
@@ -45,3 +41,4 @@ int main(int argc, char **argv)
     delete top; // 释放资源
     return is_exit_status_bad();
 }
+

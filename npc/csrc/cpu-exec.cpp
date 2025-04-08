@@ -18,6 +18,12 @@ extern Vysyx_23060319_top *top;
 // ysyx_23060319_top__DOT__reg_file0__DOT__rf
 // ysyx_23060319_top__DOT__pc
 
+void single_cycle() {
+    top->clk = 0; top.eval(); // 下降沿
+
+    top->clk = 1; top.eval(); // 上升沿
+}
+
 static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
     printf("This is from function trace_and_difftest\n");
 }
@@ -29,21 +35,13 @@ void isa_exec_once(Decode *s) {
 
 
 static void exec_once(Decode *s, vaddr_t pc) {
+
     s->pc = pc; s->snpc = pc;
     isa_exec_once(s); // change s->snpc
     cpu.pc = s->dnpc;
     // --- CONFIG_ITRACE ---
 }
 
-// void cpu_read_reg() {
-//     cpu.pc = top->rootp->ysyx_23060319_top__DOT__pc;
-//     for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
-//         cpu.gpr[i] = top->rootp->ysyx_23060319_top__DOT__reg_file0__DOT__rf[i];
-//     }
-//     // for (int i = 0; i < ARRLEN(cpu.csr); i ++) { // 还未加入csr
-//     //     cpu.csr[i] = top->rootp->
-//     // }
-// }
 void cpu_read_reg() {
     cpu.pc = top->rootp->ysyx_23060319_top__DOT__pc;
     for (int i = 0; i < ARRLEN(cpu.gpr); i ++) {
@@ -64,7 +62,9 @@ static void execute(uint64_t n) {
     for(; n > 0; n --) {
         g_nr_guest_inst ++;
         printf(" %ld hello\n", n);
-        exec_once(&s, cpu.pc);
+        //exec_once(&s, cpu.pc);
+        single_cycle(); // 执行一个时钟周期
+        cpu_read_reg(); // 读取寄存器状态
         trace_and_difftest(&s, cpu.pc);
         if (npc_state.state != NPC_RUNNING) break;
     }
@@ -111,6 +111,12 @@ void cpu_exec(uint64_t n) {
             // fall through
         case NPC_QUIT: statistic();
     }
+}
+
+void reset(uint n) {
+    top.rst = 1; // 复位信号置高
+
+    top.rst = 0; // 复位信号置低
 }
 
 

@@ -30,10 +30,6 @@ static void welcome()
   assert(1);
 }
 
-void init_rand()
-{
-    printf("Surprised, function time is not set. Motherfucker\n");
-}
 
 static long load_img()
 {
@@ -113,9 +109,6 @@ void npc_init_monitor(int argc, char **argv)
     /* Parse arguments. */
     parse_args(argc, argv);
 
-    /* Set random seed. */
-    init_rand();
-
     /* Open the log file. */
     init_log(log_file);
 
@@ -140,5 +133,4 @@ void npc_init_monitor(int argc, char **argv)
     /* Display welcome message. */
     welcome();
 
-    sdb_mainloop();
 }
