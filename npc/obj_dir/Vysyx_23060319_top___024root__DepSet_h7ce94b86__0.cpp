@@ -127,25 +127,14 @@ VL_INLINE_OPT void Vysyx_23060319_top___024root___nba_sequent__TOP__1(Vysyx_2306
     if (false && vlSelf) {}  // Prevent unused
     Vysyx_23060319_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root___nba_sequent__TOP__1\n"); );
-    // Init
-    CData/*4:0*/ __Vdlyvdim0__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0;
-    __Vdlyvdim0__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 = 0;
-    IData/*31:0*/ __Vdlyvval__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0;
-    __Vdlyvval__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 = 0;
-    CData/*0:0*/ __Vdlyvset__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0;
-    __Vdlyvset__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 = 0;
     // Body
-    __Vdlyvset__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 = 0U;
-    if (vlSelf->ysyx_23060319_top__DOT__RegWrite) {
-        if ((0U != (0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
-                             >> 7U)))) {
-            __Vdlyvval__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 
-                = vlSelf->ysyx_23060319_top__DOT__reg_din;
-            __Vdlyvset__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 = 1U;
-            __Vdlyvdim0__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0 
-                = (0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
-                            >> 7U));
-        }
+    if (((IData)(vlSelf->ysyx_23060319_top__DOT__RegWrite) 
+         & (0U != (0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
+                            >> 7U))))) {
+        vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf[(0x1fU 
+                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                               >> 7U))] 
+            = vlSelf->ysyx_23060319_top__DOT__reg_din;
     }
     vlSelf->ysyx_23060319_top__DOT__MemOut = ((IData)(vlSelf->ysyx_23060319_top__DOT__MemRead)
                                                ? ((4U 
@@ -213,10 +202,6 @@ VL_INLINE_OPT void Vysyx_23060319_top___024root___nba_sequent__TOP__1(Vysyx_2306
                                                         (0xffU 
                                                          & vlSelf->ysyx_23060319_top__DOT__ALU_out)])))))
                                                : 0U);
-    if (__Vdlyvset__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0) {
-        vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf[__Vdlyvdim0__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0] 
-            = __Vdlyvval__ysyx_23060319_top__DOT__reg_file0__DOT__rf__v0;
-    }
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[2U] 
         = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__MemOut)));
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[2U] 

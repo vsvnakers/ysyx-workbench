@@ -40,11 +40,15 @@ static long load_img()
 
         // 👇 手动构造一条 NOP 指令，写进内存
         uint32_t fake_instructions[] = {
-            0x00000013, // addi x0, x0, 0
-            0x00100093, // addi x1, x0, 1
-            0x00200113, // addi x2, x0, 2
-            0x002081b3,  // add  x3, x1, x2
-            0x00100073 // ebreak
+            // 0x00000013, // addi x0, x0, 0
+            // 0x00100093, // addi x1, x0, 1
+            // 0x00200113, // addi x2, x0, 2
+            // 0x002081b3,  // add  x3, x1, x2
+            // 0x00100073 // ebreak
+            0x00000413,
+            0x00009117,
+            
+            0x00100073
         };
         
         memcpy(guest_to_host(RESET_VECTOR), fake_instructions, sizeof(fake_instructions));

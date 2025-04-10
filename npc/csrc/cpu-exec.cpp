@@ -19,9 +19,9 @@ extern Vysyx_23060319_top *top;
 // ysyx_23060319_top__DOT__pc
 
 void single_cycle() {
-    top->clk = 1; top->eval(); // 下降沿
+    top->clk = 0; top->eval(); // 下降沿
 
-    top->clk = 0; top->eval(); // 上升沿
+    top->clk = 1; top->eval(); // 上升沿
     cpu_read_reg();
 }
 
@@ -62,7 +62,7 @@ static void execute(uint64_t n) {
         g_nr_guest_inst ++;
         //exec_once(&s, cpu.pc);
         single_cycle(); // 执行一个时钟周期
-        cpu_read_reg(); // 读取寄存器状态
+        //cpu_read_reg(); // 读取寄存器状态
         // trace_and_difftest(&s, cpu.pc);
         if (npc_state.state != NPC_RUNNING) break;
     }

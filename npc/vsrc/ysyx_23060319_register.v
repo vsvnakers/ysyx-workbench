@@ -18,8 +18,8 @@ module ysyx_23060319_reg_file(
 /*----------------------------------------------*/
   always@(posedge clk)    // Write in registers
   begin
-    if(Reg_Write)begin
-      if(waddr != 0)rf[waddr] <= wdata; // x0寄存器 默认 0
+    if(Reg_Write && waddr != 0)begin
+      rf[waddr] = wdata; // x0寄存器 默认 0
     end
   end
 

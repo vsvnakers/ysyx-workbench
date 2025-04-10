@@ -60,6 +60,7 @@ static void out_of_bound(paddr_t addr) {
 
 static word_t pmem_read(paddr_t addr, int len) {
     word_t ret = host_read(guest_to_host(addr), len);
+    printf("pmem_read: 0x%08x\n", ret);
     return ret;
 }
 
