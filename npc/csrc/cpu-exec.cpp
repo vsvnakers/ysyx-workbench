@@ -2,6 +2,8 @@
 #include <inttypes.h>  // 提供 PRIx64 和 PRIx32 的定义
 
 
+#include "verilated_vcd_c.h"
+
 #include "Vysyx_23060319_top.h"
 #include "Vysyx_23060319_top___024root.h"
 // Maximum number of instructions to print
@@ -12,16 +14,20 @@ riscv32_NPC_STATE cpu = {};
 uint64_t g_nr_guest_inst = 0;     // 已执行的指令数量。
 
 static bool g_print_step = false; // 控制是否逐步打印指令日志。
+extern VerilatedContext *contextp ;
 extern Vysyx_23060319_top *top;
+extern VerilatedVcdC* tfp ;
 
 
 // ysyx_23060319_top__DOT__reg_file0__DOT__rf
 // ysyx_23060319_top__DOT__pc
-
+uint64_t g_timer = 0; // 运行时间 -> vcd.time
 void single_cycle() {
     top->clk = 0; top->eval(); // 下降沿
+    tfp->dump(g_timer++);
 
     top->clk = 1; top->eval(); // 上升沿
+    tfp->dump(g_timer++);
     cpu_read_reg();
 }
 
@@ -70,7 +76,8 @@ static void execute(uint64_t n) {
 
 // 统计程序的运行时间和执行的指令数量。
 static void statistic() { 
-    printf("hi, this is function statistic\n");
+    g_nr_guest_inst ++;
+    Log("total guest instructions = %d " , g_nr_guest_inst);
 }
 
 // 当断言失败时，输出错误信息，显示寄存器状态，并记录执行统计信息
@@ -95,7 +102,7 @@ void cpu_exec(uint64_t n) {
 
     // uint64_t timer_end = get_time();
     // g_timer += timer_end - timer_start;
-
+    npc_state.halt_pc = cpu.pc;
     switch (npc_state.state) {
         case NPC_RUNNING: npc_state.state = NPC_STOP; break;
 
@@ -111,6 +118,10 @@ void cpu_exec(uint64_t n) {
 }
 
 void reset(uint n) {
+    // initial verilator trace
+    Verilated::traceEverOn(true);
+    top->trace(tfp, 99);  // Trace 99 levels of hierarchy (or see below)
+    tfp->open("simx.vcd");
     printf("Resetting the NPC...\n");
     for (int i = 0; i < n; i ++) {
         top->rst = 1; // 复位信号置高

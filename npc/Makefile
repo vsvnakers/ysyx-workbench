@@ -43,17 +43,16 @@ INCLUDE = -I./include
 
 sim: clean
 	$(call git_commit, "sim RTL")
-	@$(VERILATOR) $(VFLAGS) $(CSRCS) $(VSRCS) \
+	$(VERILATOR) $(VFLAGS) $(CSRCS) $(VSRCS) \
 		-CFLAGS "$(INCLUDE) $(CFLAGS)" \
 		-LDFLAGS "$(LDFLAGS)" > verilator_build.log 2>&1
-	@make -C obj_dir -f Vysyx_23060319_top.mk
+	make -C obj_dir -f Vysyx_23060319_top.mk
 
 
 run: sim
-	@obj_dir/Vysyx_23060319_top $(IMG)
+	obj_dir/Vysyx_23060319_top $(IMG) $(ARGS)
 
 
-	
 hello:
 	@echo $(CSRCS)
 	@echo $(HSRCS)	

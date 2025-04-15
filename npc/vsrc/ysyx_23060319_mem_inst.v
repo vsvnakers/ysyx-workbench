@@ -24,7 +24,7 @@ import "DPI-C" function int ebreak (input int inst); //output类型是修改值
     always @(*) begin
         inst_dout = pc_read(inst_addr);
 
-        if(ebreak(inst_dout)) $finish;
+        if(ebreak(inst_dout)) ;
 
     end
 

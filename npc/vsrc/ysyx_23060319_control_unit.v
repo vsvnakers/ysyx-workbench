@@ -153,8 +153,8 @@ always @(*) begin
             MemWrite = 0;
             MemSize  = 3'b111;
             branch   = 3'b010;
-            ALU_SrcA = 1;
-            ALU_SrcB = 0; 
+            ALU_SrcA = 0;
+            ALU_SrcB = 1; 
             mux3     = 2'b10;
         end
         7'b1100111: begin   // I-type (jalr)

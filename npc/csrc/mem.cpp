@@ -1,14 +1,4 @@
-//#include <stdio.h>
-//#include <cstdint>
-// #include <cstdio>
-// #include <cstdint>
-// #include <cassert>
 #include "../include/common.h"
-// #include "../include/macro.h"
-// #include "../include/util.h"
-// #include "common.h"
-// #include "macro.h"
-// #include "util.h"
 
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 
@@ -55,11 +45,13 @@ static inline bool check_pmem(paddr_t addr) {
 }
 
 static void out_of_bound(paddr_t addr) {
-    panic("Error: \naddress = 0x%08x, pc = 0x%08x", addr, cpu.pc );
+    npc_state.state = NPC_ABORT;
+    panic("Error: address = 0x%08x, pc = 0x%08x", addr, cpu.pc );
 }
 
 static word_t pmem_read(paddr_t addr, int len) {
     word_t ret = host_read(guest_to_host(addr), len);
+    printf("pc: 0x%08x  ", cpu.pc);
     printf("pmem_read: 0x%08x\n", ret);
     return ret;
 }
@@ -95,8 +87,8 @@ extern "C" uint32_t pc_read(uint32_t pc) {
 
 extern "C" int ebreak(word_t inst) {
     if (inst == 0x00100073) {
-        printf("EBREAK detected! Terminating simulation.\n");
-        npc_state.state = NPC_STOP;
+        Log("EBREAK detected! Terminating simulation.");
+        npc_state.state = NPC_END;
         
         //exit(0);
     }
