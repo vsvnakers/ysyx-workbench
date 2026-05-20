@@ -32,6 +32,34 @@ VL_INLINE_OPT void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top_
     ebreak__Vfuncrtn = ebreak__Vfuncrtn__Vcvt;
 }
 
+extern "C" unsigned int pmem_read_dpi(unsigned int addr, int len);
+
+VL_INLINE_OPT void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi_TOP(IData/*31:0*/ addr, IData/*31:0*/ len, IData/*31:0*/ &pmem_read_dpi__Vfuncrtn) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi_TOP\n"); );
+    // Body
+    unsigned int addr__Vcvt;
+    for (size_t addr__Vidx = 0; addr__Vidx < 1; ++addr__Vidx) addr__Vcvt = addr;
+    int len__Vcvt;
+    for (size_t len__Vidx = 0; len__Vidx < 1; ++len__Vidx) len__Vcvt = len;
+    unsigned int pmem_read_dpi__Vfuncrtn__Vcvt;
+    pmem_read_dpi__Vfuncrtn__Vcvt = pmem_read_dpi(addr__Vcvt, len__Vcvt);
+    pmem_read_dpi__Vfuncrtn = pmem_read_dpi__Vfuncrtn__Vcvt;
+}
+
+extern "C" void pmem_write_dpi(unsigned int addr, int len, unsigned int data);
+
+VL_INLINE_OPT void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_write_dpi_TOP(IData/*31:0*/ addr, IData/*31:0*/ len, IData/*31:0*/ data) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_write_dpi_TOP\n"); );
+    // Body
+    unsigned int addr__Vcvt;
+    for (size_t addr__Vidx = 0; addr__Vidx < 1; ++addr__Vidx) addr__Vcvt = addr;
+    int len__Vcvt;
+    for (size_t len__Vidx = 0; len__Vidx < 1; ++len__Vidx) len__Vcvt = len;
+    unsigned int data__Vcvt;
+    for (size_t data__Vidx = 0; data__Vidx < 1; ++data__Vidx) data__Vcvt = data;
+    pmem_write_dpi(addr__Vcvt, len__Vcvt, data__Vcvt);
+}
+
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vysyx_23060319_top___024root___dump_triggers__act(Vysyx_23060319_top___024root* vlSelf);
 #endif  // VL_DEBUG

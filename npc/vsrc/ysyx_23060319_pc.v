@@ -14,7 +14,7 @@ module ysyx_23060319_PC(
 
     always@(posedge clk or posedge rst)
     begin
-        if      (rst)   pc <= 32'h0;
+        if      (rst)   pc <= 32'h80000000;
         else if (JUMP)  pc <= dnpc;
         else            pc <= snpc;
     end

@@ -23,10 +23,9 @@ extern VerilatedVcdC* tfp ;
 // ysyx_23060319_top__DOT__pc
 uint64_t g_timer = 0; // 运行时间 -> vcd.time
 void single_cycle() {
-    top->clk = 0; top->eval(); // 下降沿
+    top->clk = 0; top->eval(); // falling edge
     tfp->dump(g_timer++);
-
-    top->clk = 1; top->eval(); // 上升沿
+    top->clk = 1; top->eval(); // rising edge
     tfp->dump(g_timer++);
     cpu_read_reg();
 }
@@ -123,13 +122,16 @@ void reset(uint n) {
     top->trace(tfp, 99);  // Trace 99 levels of hierarchy (or see below)
     tfp->open("simx.vcd");
     printf("Resetting the NPC...\n");
-    for (int i = 0; i < n; i ++) {
-        top->rst = 1; // 复位信号置高
-        top->rst = 0; // 复位信号置低
-    }
-    top->clk = 0; // 时钟信号置低
-    cpu_write_reg();
-    printf("pc = 0x%08x\n", top->rootp->ysyx_23060319_top__DOT__pc);
+    top->rst = 1;
+    top->clk = 0;
+    top->eval();
+    top->clk = 1;
+    top->eval();
+    top->clk = 0;
+    top->rst = 0;
+    top->eval();
+    cpu_read_reg();
+    printf("pc = 0x%08x\n", cpu.pc);
 }
 
 

@@ -20,6 +20,10 @@ extern "C" {
     extern int ebreak(int inst);
     // DPI import at vsrc/ysyx_23060319_mem_inst.v:21:29
     extern int pc_read(int pc);
+    // DPI import at vsrc/ysyx_23060319_mem_data.v:12:38
+    extern unsigned int pmem_read_dpi(unsigned int addr, int len);
+    // DPI import at vsrc/ysyx_23060319_mem_data.v:13:30
+    extern void pmem_write_dpi(unsigned int addr, int len, unsigned int data);
 
 #ifdef __cplusplus
 }

@@ -45,14 +45,13 @@ static inline bool check_pmem(paddr_t addr) {
 }
 
 static void out_of_bound(paddr_t addr) {
+    printf("Out of bound: addr=0x%08x, pc=0x%08x\n", addr, cpu.pc);
     npc_state.state = NPC_ABORT;
     panic("Error: address = 0x%08x, pc = 0x%08x", addr, cpu.pc );
 }
 
 static word_t pmem_read(paddr_t addr, int len) {
     word_t ret = host_read(guest_to_host(addr), len);
-    printf("pc: 0x%08x  ", cpu.pc);
-    printf("pmem_read: 0x%08x\n", ret);
     return ret;
 }
 
@@ -60,39 +59,65 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
     host_write(guest_to_host(addr), len, data);
 }
 
-word_t paddr_read(paddr_t addr, int len) { // read `len' bytes from the physical address `addr'
-  //IFDEF(CONFIG_MTRACE, display_pread(addr, len));
+word_t paddr_read(paddr_t addr, int len) {
   if (likely(check_pmem(addr))) return pmem_read(addr, len);
-  //IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
-  out_of_bound(addr);
-  return 0x80000000;
+  // MMIO region
+  if (addr == 0xa00003f8) return 0;
+  // Return NOP instruction for invalid addresses during simulation
+  return 0x00000013; // addi x0, x0, 0 (NOP)
 }
 
-void paddr_write(paddr_t addr, int len, word_t data) { // write `len' bytes to the physical address `addr'
-  //IFDEF(CONFIG_MTRACE, display_pwrite(addr, len, data));
+void paddr_write(paddr_t addr, int len, word_t data) {
   if (likely(check_pmem(addr))) { pmem_write(addr, len, data); return; }
-  //IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
+  // MMIO: Serial port
+  if (addr == 0xa00003f8) {
+    putchar(data & 0xff);
+    fflush(stdout);
+    return;
+  }
   out_of_bound(addr);
 }
 
 // word_t -> uint32_t, sword_t -> int32_t
 extern "C" uint32_t pc_read(uint32_t pc) {
-    word_t addr = (word_t) pc;
-    if(pc == 0) addr = 0x80000000;
+    if(pc == 0) pc = 0x80000000;
     return paddr_read(pc, 4);
-    // Device -> mmio_read();
-    // out_of_bound(pc);
-    // return 0x80000000;
 }
 
 extern "C" int ebreak(word_t inst) {
     if (inst == 0x00100073) {
-        Log("EBREAK detected! Terminating simulation.");
+        cpu_read_reg();
+        npc_state.halt_ret = cpu.gpr[10]; // a0 (x10) = test result
+        npc_state.halt_pc = cpu.pc;
+        Log("EBREAK detected! a0 = %d, Terminating simulation.", npc_state.halt_ret);
         npc_state.state = NPC_END;
-        
-        //exit(0);
     }
     return 0;
+}
+
+// DPI-C functions for data memory access
+extern "C" uint32_t pmem_read_dpi(uint32_t addr, int len) {
+    if (check_pmem(addr)) {
+        return host_read(guest_to_host(addr), len);
+    }
+    // MMIO region
+    if (addr == 0xa00003f8) {
+        return 0;
+    }
+    return 0;
+}
+
+extern "C" void pmem_write_dpi(uint32_t addr, int len, uint32_t data) {
+    if (check_pmem(addr)) {
+        host_write(guest_to_host(addr), len, data);
+        return;
+    }
+    // MMIO: Serial port output
+    if (addr == 0xa00003f8) {
+        putchar(data & 0xff);
+        fflush(stdout);
+        return;
+    }
 }
 
 

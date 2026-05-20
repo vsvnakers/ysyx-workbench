@@ -29,7 +29,6 @@ VM_CLASSES_FAST += \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-	Vysyx_23060319_top__ConstPool_0 \
 	Vysyx_23060319_top___024root__Slow \
 	Vysyx_23060319_top___024root__DepSet_h390cf18c__0__Slow \
 	Vysyx_23060319_top___024root__DepSet_h7ce94b86__0__Slow \

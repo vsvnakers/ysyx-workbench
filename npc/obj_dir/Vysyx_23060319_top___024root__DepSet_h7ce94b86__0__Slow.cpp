@@ -21,7 +21,6 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___eval_initial(Vysyx_23060319_top
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root___eval_initial\n"); );
     // Body
     Vysyx_23060319_top___024root___eval_initial__TOP(vlSelf);
-    vlSelf->__Vm_traceActivity[4U] = 1U;
     vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->__Vm_traceActivity[2U] = 1U;
     vlSelf->__Vm_traceActivity[1U] = 1U;
@@ -35,6 +34,9 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___eval_initial__TOP(Vysyx_2306031
     Vysyx_23060319_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root___eval_initial__TOP\n"); );
     // Body
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list[0U] = 2U;
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list[1U] = 1U;
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list[2U] = 0U;
     vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__key_list[0U] = 1U;
     vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__key_list[1U] = 0U;
     vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__key_list[0U] = 1U;
@@ -43,9 +45,6 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___eval_initial__TOP(Vysyx_2306031
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__key_list[1U] = 2U;
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__key_list[2U] = 1U;
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__key_list[3U] = 0U;
-    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[0U] = 0U;
-    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[0U] = 0x300000000ULL;
-    vlSelf->ysyx_23060319_top__DOT__imm = 0U;
     vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf[0U] = 0U;
     vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf[1U] = 0U;
     vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf[2U] = 0U;
@@ -137,59 +136,140 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___dump_triggers__stl(Vysyx_230603
 
 void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__mem_inst0__DOT__pc_read_TOP(IData/*31:0*/ pc, IData/*31:0*/ &pc_read__Vfuncrtn);
 void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak_TOP(IData/*31:0*/ inst, IData/*31:0*/ &ebreak__Vfuncrtn);
-extern const VlUnpacked<CData/*0:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_hca46ea29_0;
-extern const VlUnpacked<CData/*0:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_h2beeb46e_0;
-extern const VlUnpacked<CData/*0:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_he56f561c_0;
-extern const VlUnpacked<CData/*0:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_h505b1bfd_0;
-extern const VlUnpacked<CData/*2:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_hea7bdda3_0;
-extern const VlUnpacked<CData/*2:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_h923d21fa_0;
-extern const VlUnpacked<CData/*0:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_h67d9b27f_0;
-extern const VlUnpacked<CData/*0:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_hff3a81a7_0;
-extern const VlUnpacked<CData/*1:0*/, 1024> Vysyx_23060319_top__ConstPool__TABLE_h7d0ef9d7_0;
+void Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi_TOP(IData/*31:0*/ addr, IData/*31:0*/ len, IData/*31:0*/ &pmem_read_dpi__Vfuncrtn);
 
 VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060319_top___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vysyx_23060319_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_23060319_top___024root___stl_sequent__TOP__0\n"); );
     // Body
-    vlSelf->ysyx_23060319_top__DOT__snpc = ((IData)(4U) 
-                                            + vlSelf->ysyx_23060319_top__DOT__pc);
+    vlSelf->ysyx_23060319_top__DOT__PC_0__DOT__snpc 
+        = ((IData)(4U) + vlSelf->ysyx_23060319_top__DOT__pc);
     vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__pair_list[1U] 
         = (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__pc));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__pair_list[0U] 
+        = (0x200000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mtvec)));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__pair_list[1U] 
+        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mepc)));
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[1U] 
         = (0x200000000ULL | (QData)((IData)(((IData)(4U) 
                                              + vlSelf->ysyx_23060319_top__DOT__pc))));
-    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[2U] 
-        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__MemOut)));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list[0U] 
+        = vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mtvec;
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list[1U] 
+        = vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mepc;
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[1U] 
         = ((IData)(4U) + vlSelf->ysyx_23060319_top__DOT__pc);
-    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[2U] 
-        = vlSelf->ysyx_23060319_top__DOT__MemOut;
     vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__data_list[1U] 
         = vlSelf->ysyx_23060319_top__DOT__pc;
     Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__mem_inst0__DOT__pc_read_TOP(vlSelf->ysyx_23060319_top__DOT__pc, vlSelf->__Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__pc_read__0__Vfuncout);
     vlSelf->ysyx_23060319_top__DOT__inst = vlSelf->__Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__pc_read__0__Vfuncout;
     Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak_TOP(vlSelf->ysyx_23060319_top__DOT__inst, vlSelf->__Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak__1__Vfuncout);
-    vlSelf->ysyx_23060319_top__DOT__Reg1 = vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf
+    vlSelf->ysyx_23060319_top__DOT__MemWrite = 0U;
+    vlSelf->ysyx_23060319_top__DOT__csr_op = 0U;
+    vlSelf->ysyx_23060319_top__DOT__is_csr = 0U;
+    vlSelf->ysyx_23060319_top__DOT__branch = 2U;
+    vlSelf->ysyx_23060319_top__DOT__do_JUMP = 0U;
+    vlSelf->ysyx_23060319_top__DOT__RegWrite = 0U;
+    vlSelf->ysyx_23060319_top__DOT__mux3 = 0U;
+    vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG1 
+        = vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf
         [(0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
                    >> 0xfU))];
-    vlSelf->ysyx_23060319_top__DOT__Reg2 = vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf
+    vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG2 
+        = vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf
         [(0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
                    >> 0x14U))];
+    vlSelf->ysyx_23060319_top__DOT__is_mret = 0U;
+    vlSelf->ysyx_23060319_top__DOT__is_ecall = 0U;
+    vlSelf->ysyx_23060319_top__DOT__csr_rdata = ((0x300U 
+                                                  == 
+                                                  (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                   >> 0x14U))
+                                                  ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mstatus
+                                                  : 
+                                                 ((0x304U 
+                                                   == 
+                                                   (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                    >> 0x14U))
+                                                   ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mie
+                                                   : 
+                                                  ((0x305U 
+                                                    == 
+                                                    (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                     >> 0x14U))
+                                                    ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mtvec
+                                                    : 
+                                                   ((0x340U 
+                                                     == 
+                                                     (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                      >> 0x14U))
+                                                     ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mscratch
+                                                     : 
+                                                    ((0x341U 
+                                                      == 
+                                                      (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                       >> 0x14U))
+                                                      ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mepc
+                                                      : 
+                                                     ((0x342U 
+                                                       == 
+                                                       (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                        >> 0x14U))
+                                                       ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mcause
+                                                       : 
+                                                      ((0x344U 
+                                                        == 
+                                                        (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                         >> 0x14U))
+                                                        ? vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mip
+                                                        : 0U)))))));
+    vlSelf->ysyx_23060319_top__DOT__MemSize = 7U;
+    vlSelf->ysyx_23060319_top__DOT__MemRead = 0U;
     vlSelf->ysyx_23060319_top__DOT__ALU_ctrl = ((0x33U 
                                                  == 
                                                  (0x7fU 
                                                   & vlSelf->ysyx_23060319_top__DOT__inst))
                                                  ? 
-                                                (((((((((0U 
-                                                         == 
-                                                         ((0x3f8U 
-                                                           & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                              >> 0x16U)) 
-                                                          | (7U 
-                                                             & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                                >> 0xcU)))) 
-                                                        | (0x100U 
+                                                ((1U 
+                                                  == 
+                                                  (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                   >> 0x19U))
+                                                  ? 
+                                                 ((0x4000U 
+                                                   & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                   ? 0xbU
+                                                   : 
+                                                  ((0x2000U 
+                                                    & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                    ? 
+                                                   ((0x1000U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                     ? 0xeU
+                                                     : 0xdU)
+                                                    : 
+                                                   ((0x1000U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                     ? 0xcU
+                                                     : 0xbU)))
+                                                  : 
+                                                 (((((((((0U 
+                                                          == 
+                                                          ((0x3f8U 
+                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                               >> 0x16U)) 
+                                                           | (7U 
+                                                              & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                 >> 0xcU)))) 
+                                                         | (0x100U 
+                                                            == 
+                                                            ((0x3f8U 
+                                                              & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                 >> 0x16U)) 
+                                                             | (7U 
+                                                                & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                   >> 0xcU))))) 
+                                                        | (1U 
                                                            == 
                                                            ((0x3f8U 
                                                              & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -197,7 +277,7 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                             | (7U 
                                                                & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                                   >> 0xcU))))) 
-                                                       | (1U 
+                                                       | (2U 
                                                           == 
                                                           ((0x3f8U 
                                                             & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -205,7 +285,7 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                            | (7U 
                                                               & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                                  >> 0xcU))))) 
-                                                      | (2U 
+                                                      | (3U 
                                                          == 
                                                          ((0x3f8U 
                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -213,7 +293,7 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                           | (7U 
                                                              & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                                 >> 0xcU))))) 
-                                                     | (3U 
+                                                     | (4U 
                                                         == 
                                                         ((0x3f8U 
                                                           & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -221,7 +301,7 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                          | (7U 
                                                             & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                                >> 0xcU))))) 
-                                                    | (4U 
+                                                    | (5U 
                                                        == 
                                                        ((0x3f8U 
                                                          & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -229,34 +309,16 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                         | (7U 
                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                               >> 0xcU))))) 
-                                                   | (5U 
+                                                   | (0x105U 
                                                       == 
                                                       ((0x3f8U 
                                                         & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                            >> 0x16U)) 
                                                        | (7U 
                                                           & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                             >> 0xcU))))) 
-                                                  | (0x105U 
-                                                     == 
-                                                     ((0x3f8U 
-                                                       & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                          >> 0x16U)) 
-                                                      | (7U 
-                                                         & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                            >> 0xcU)))))
-                                                  ? 
-                                                 ((0U 
-                                                   == 
-                                                   ((0x3f8U 
-                                                     & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                        >> 0x16U)) 
-                                                    | (7U 
-                                                       & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                          >> 0xcU))))
-                                                   ? 0U
-                                                   : 
-                                                  ((0x100U 
+                                                             >> 0xcU)))))
+                                                   ? 
+                                                  ((0U 
                                                     == 
                                                     ((0x3f8U 
                                                       & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -264,9 +326,9 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                      | (7U 
                                                         & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                            >> 0xcU))))
-                                                    ? 1U
+                                                    ? 0U
                                                     : 
-                                                   ((1U 
+                                                   ((0x100U 
                                                      == 
                                                      ((0x3f8U 
                                                        & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -274,9 +336,9 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                       | (7U 
                                                          & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                             >> 0xcU))))
-                                                     ? 2U
+                                                     ? 1U
                                                      : 
-                                                    ((2U 
+                                                    ((1U 
                                                       == 
                                                       ((0x3f8U 
                                                         & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -284,9 +346,9 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                        | (7U 
                                                           & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                              >> 0xcU))))
-                                                      ? 3U
+                                                      ? 2U
                                                       : 
-                                                     ((3U 
+                                                     ((2U 
                                                        == 
                                                        ((0x3f8U 
                                                          & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -294,9 +356,9 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                         | (7U 
                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                               >> 0xcU))))
-                                                       ? 4U
+                                                       ? 3U
                                                        : 
-                                                      ((4U 
+                                                      ((3U 
                                                         == 
                                                         ((0x3f8U 
                                                           & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -304,9 +366,9 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                          | (7U 
                                                             & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                                >> 0xcU))))
-                                                        ? 5U
+                                                        ? 4U
                                                         : 
-                                                       ((5U 
+                                                       ((4U 
                                                          == 
                                                          ((0x3f8U 
                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -314,20 +376,20 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                           | (7U 
                                                              & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                                 >> 0xcU))))
-                                                         ? 6U
-                                                         : 7U)))))))
-                                                  : 
-                                                 ((0x106U 
-                                                   == 
-                                                   ((0x3f8U 
-                                                     & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                        >> 0x16U)) 
-                                                    | (7U 
-                                                       & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                          >> 0xcU))))
-                                                   ? 8U
+                                                         ? 5U
+                                                         : 
+                                                        ((5U 
+                                                          == 
+                                                          ((0x3f8U 
+                                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                               >> 0x16U)) 
+                                                           | (7U 
+                                                              & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                 >> 0xcU))))
+                                                          ? 6U
+                                                          : 7U)))))))
                                                    : 
-                                                  ((7U 
+                                                  ((6U 
                                                     == 
                                                     ((0x3f8U 
                                                       & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -335,8 +397,18 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                      | (7U 
                                                         & (vlSelf->ysyx_23060319_top__DOT__inst 
                                                            >> 0xcU))))
-                                                    ? 9U
-                                                    : 0xfU)))
+                                                    ? 8U
+                                                    : 
+                                                   ((7U 
+                                                     == 
+                                                     ((0x3f8U 
+                                                       & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                          >> 0x16U)) 
+                                                      | (7U 
+                                                         & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                            >> 0xcU))))
+                                                     ? 9U
+                                                     : 0xfU))))
                                                  : 
                                                 ((0x13U 
                                                   == 
@@ -406,7 +478,106 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                      (0x7fU 
                                                       & vlSelf->ysyx_23060319_top__DOT__inst))
                                                      ? 0xaU
-                                                     : 0xfU)))));
+                                                     : 
+                                                    ((0x63U 
+                                                      == 
+                                                      (0x7fU 
+                                                       & vlSelf->ysyx_23060319_top__DOT__inst))
+                                                      ? 0U
+                                                      : 
+                                                     ((3U 
+                                                       == 
+                                                       (0x7fU 
+                                                        & vlSelf->ysyx_23060319_top__DOT__inst))
+                                                       ? 0U
+                                                       : 
+                                                      ((0x23U 
+                                                        == 
+                                                        (0x7fU 
+                                                         & vlSelf->ysyx_23060319_top__DOT__inst))
+                                                        ? 0U
+                                                        : 0xfU))))))));
+    vlSelf->ysyx_23060319_top__DOT__is_m_ext = 0U;
+    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                  >> 6U)))) {
+        if ((0x20U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 4U)))) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 3U)))) {
+                    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                  >> 2U)))) {
+                        if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                vlSelf->ysyx_23060319_top__DOT__MemWrite = 1U;
+                                vlSelf->ysyx_23060319_top__DOT__MemSize 
+                                    = (7U & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                             >> 0xcU));
+                            }
+                        }
+                    }
+                }
+            }
+            if ((0x10U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 3U)))) {
+                    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                  >> 2U)))) {
+                        if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                vlSelf->ysyx_23060319_top__DOT__is_m_ext 
+                                    = (1U == (vlSelf->ysyx_23060319_top__DOT__inst 
+                                              >> 0x19U));
+                            }
+                        }
+                    }
+                }
+            }
+        } else if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                             >> 4U)))) {
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 3U)))) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 2U)))) {
+                    if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            vlSelf->ysyx_23060319_top__DOT__MemSize 
+                                = ((0x4000U & vlSelf->ysyx_23060319_top__DOT__inst)
+                                    ? ((0x2000U & vlSelf->ysyx_23060319_top__DOT__inst)
+                                        ? 7U : ((0x1000U 
+                                                 & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                 ? 5U
+                                                 : 4U))
+                                    : ((0x2000U & vlSelf->ysyx_23060319_top__DOT__inst)
+                                        ? ((0x1000U 
+                                            & vlSelf->ysyx_23060319_top__DOT__inst)
+                                            ? 7U : 2U)
+                                        : ((0x1000U 
+                                            & vlSelf->ysyx_23060319_top__DOT__inst)
+                                            ? 1U : 0U)));
+                        }
+                    }
+                }
+            }
+        }
+        if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                      >> 5U)))) {
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 4U)))) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 3U)))) {
+                    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                  >> 2U)))) {
+                        if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                vlSelf->ysyx_23060319_top__DOT__MemRead = 1U;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__data_list[0U] 
         = vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf
         [(0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
@@ -415,33 +586,113 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
         = vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf
         [(0x1fU & (vlSelf->ysyx_23060319_top__DOT__inst 
                    >> 0x14U))];
+    vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 0U;
+    vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 1U;
     if ((0x40U & vlSelf->ysyx_23060319_top__DOT__inst)) {
         if ((0x20U & vlSelf->ysyx_23060319_top__DOT__inst)) {
             if ((0x10U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 3U)))) {
+                    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                  >> 2U)))) {
+                        if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                if ((0x4000U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                    if ((0x2000U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                        vlSelf->ysyx_23060319_top__DOT__csr_op 
+                                            = ((0x1000U 
+                                                & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                ? 3U
+                                                : 2U);
+                                        vlSelf->ysyx_23060319_top__DOT__is_csr = 1U;
+                                        vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                                        vlSelf->ysyx_23060319_top__DOT__mux3 = 3U;
+                                    } else if ((0x1000U 
+                                                & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                        vlSelf->ysyx_23060319_top__DOT__csr_op = 1U;
+                                        vlSelf->ysyx_23060319_top__DOT__is_csr = 1U;
+                                        vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                                        vlSelf->ysyx_23060319_top__DOT__mux3 = 3U;
+                                    }
+                                } else if ((0x2000U 
+                                            & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                    vlSelf->ysyx_23060319_top__DOT__csr_op 
+                                        = ((0x1000U 
+                                            & vlSelf->ysyx_23060319_top__DOT__inst)
+                                            ? 3U : 2U);
+                                    vlSelf->ysyx_23060319_top__DOT__is_csr = 1U;
+                                    vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                                    vlSelf->ysyx_23060319_top__DOT__mux3 = 3U;
+                                } else if ((0x1000U 
+                                            & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                    vlSelf->ysyx_23060319_top__DOT__csr_op = 1U;
+                                    vlSelf->ysyx_23060319_top__DOT__is_csr = 1U;
+                                    vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                                    vlSelf->ysyx_23060319_top__DOT__mux3 = 3U;
+                                }
+                                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                              >> 0xeU)))) {
+                                    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                  >> 0xdU)))) {
+                                        if ((1U & (~ 
+                                                   (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                    >> 0xcU)))) {
+                                            if ((0x302U 
+                                                 == 
+                                                 (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                  >> 0x14U))) {
+                                                vlSelf->ysyx_23060319_top__DOT__do_JUMP = 1U;
+                                                vlSelf->ysyx_23060319_top__DOT__is_mret = 1U;
+                                            } else if (
+                                                       (0U 
+                                                        == 
+                                                        (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                         >> 0x14U))) {
+                                                vlSelf->ysyx_23060319_top__DOT__do_JUMP = 1U;
+                                            }
+                                            if ((0x302U 
+                                                 != 
+                                                 (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                  >> 0x14U))) {
+                                                if (
+                                                    (0U 
+                                                     == 
+                                                     (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                      >> 0x14U))) {
+                                                    vlSelf->ysyx_23060319_top__DOT__is_ecall = 1U;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 vlSelf->ysyx_23060319_top__DOT__imm = 0U;
             } else if ((8U & vlSelf->ysyx_23060319_top__DOT__inst)) {
                 if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
                     if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
                         if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            vlSelf->ysyx_23060319_top__DOT__do_JUMP = 1U;
+                            vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                            vlSelf->ysyx_23060319_top__DOT__mux3 = 2U;
                             vlSelf->ysyx_23060319_top__DOT__imm 
-                                = ((0xffefffffU & vlSelf->ysyx_23060319_top__DOT__imm) 
-                                   | (0x100000U & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                   >> 0xbU)));
+                                = ((0xfffff000U & vlSelf->ysyx_23060319_top__DOT__imm) 
+                                   | ((0x800U & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                 >> 9U)) 
+                                      | (0x7feU & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                   >> 0x14U))));
                             vlSelf->ysyx_23060319_top__DOT__imm 
-                                = ((0xfff00001U & vlSelf->ysyx_23060319_top__DOT__imm) 
-                                   | ((0xff000U & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                   >> 1U)) 
-                                      | ((0x800U & 
-                                          (vlSelf->ysyx_23060319_top__DOT__inst 
-                                           >> 9U)) 
-                                         | (0x7feU 
-                                            & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                               >> 0x14U)))));
-                            vlSelf->ysyx_23060319_top__DOT__imm 
-                                = ((0x1fffffU & vlSelf->ysyx_23060319_top__DOT__imm) 
-                                   | ((- (IData)((vlSelf->ysyx_23060319_top__DOT__inst 
-                                                  >> 0x1fU))) 
-                                      << 0x15U));
+                                = ((0xfffU & vlSelf->ysyx_23060319_top__DOT__imm) 
+                                   | (((- (IData)((vlSelf->ysyx_23060319_top__DOT__inst 
+                                                   >> 0x1fU))) 
+                                       << 0x15U) | 
+                                      ((0x100000U & 
+                                        (vlSelf->ysyx_23060319_top__DOT__inst 
+                                         >> 0xbU)) 
+                                       | (0xff000U 
+                                          & vlSelf->ysyx_23060319_top__DOT__inst))));
                         } else {
                             vlSelf->ysyx_23060319_top__DOT__imm = 0U;
                         }
@@ -452,14 +703,22 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                     vlSelf->ysyx_23060319_top__DOT__imm = 0U;
                 }
             } else if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
-                vlSelf->ysyx_23060319_top__DOT__imm 
-                    = ((2U & vlSelf->ysyx_23060319_top__DOT__inst)
-                        ? ((1U & vlSelf->ysyx_23060319_top__DOT__inst)
-                            ? (((- (IData)((vlSelf->ysyx_23060319_top__DOT__inst 
+                if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        vlSelf->ysyx_23060319_top__DOT__do_JUMP = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__mux3 = 2U;
+                        vlSelf->ysyx_23060319_top__DOT__imm 
+                            = (((- (IData)((vlSelf->ysyx_23060319_top__DOT__inst 
                                             >> 0x1fU))) 
                                 << 0xcU) | (vlSelf->ysyx_23060319_top__DOT__inst 
-                                            >> 0x14U))
-                            : 0U) : 0U);
+                                            >> 0x14U));
+                    } else {
+                        vlSelf->ysyx_23060319_top__DOT__imm = 0U;
+                    }
+                } else {
+                    vlSelf->ysyx_23060319_top__DOT__imm = 0U;
+                }
             } else if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
                 if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
                     vlSelf->ysyx_23060319_top__DOT__imm 
@@ -476,8 +735,8 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                        >> 7U)));
                     vlSelf->ysyx_23060319_top__DOT__imm 
                         = ((0x1fffU & vlSelf->ysyx_23060319_top__DOT__imm) 
-                           | ((- (IData)((1U & (vlSelf->ysyx_23060319_top__DOT__imm 
-                                                >> 0xcU)))) 
+                           | ((- (IData)((vlSelf->ysyx_23060319_top__DOT__inst 
+                                          >> 0x1fU))) 
                               << 0xdU));
                 } else {
                     vlSelf->ysyx_23060319_top__DOT__imm = 0U;
@@ -485,11 +744,69 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
             } else {
                 vlSelf->ysyx_23060319_top__DOT__imm = 0U;
             }
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 4U)))) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 3U)))) {
+                    if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                                  >> 2U)))) {
+                        if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                vlSelf->ysyx_23060319_top__DOT__branch 
+                                    = (7U & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                             >> 0xcU));
+                            }
+                        }
+                    }
+                }
+                if ((8U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                                vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                                vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 0U;
+                            }
+                        }
+                    }
+                } else if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                            vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 1U;
+                        }
+                    }
+                } else if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 0U;
+                    }
+                }
+            }
         } else {
             vlSelf->ysyx_23060319_top__DOT__imm = 0U;
         }
     } else if ((0x20U & vlSelf->ysyx_23060319_top__DOT__inst)) {
         if ((0x10U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 3U)))) {
+                if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                            vlSelf->ysyx_23060319_top__DOT__mux3 = 0U;
+                            vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                            vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 0U;
+                        }
+                    }
+                } else if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__mux3 = 0U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 0U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 1U;
+                    }
+                }
+            }
             vlSelf->ysyx_23060319_top__DOT__imm = (
                                                    (8U 
                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
@@ -509,49 +826,27 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                        : 0U)
                                                       : 0U)
                                                      : 0U));
-        } else if ((8U & vlSelf->ysyx_23060319_top__DOT__inst)) {
-            vlSelf->ysyx_23060319_top__DOT__imm = 0U;
-        } else if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
-            vlSelf->ysyx_23060319_top__DOT__imm = 0U;
-        } else if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
-            if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
-                vlSelf->ysyx_23060319_top__DOT__imm 
-                    = ((0xfffff000U & vlSelf->ysyx_23060319_top__DOT__imm) 
-                       | ((0xfe0U & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                     >> 0x14U)) | (0x1fU 
-                                                   & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                      >> 7U))));
-                vlSelf->ysyx_23060319_top__DOT__imm 
-                    = ((0xfffU & vlSelf->ysyx_23060319_top__DOT__imm) 
-                       | ((- (IData)((vlSelf->ysyx_23060319_top__DOT__imm 
-                                      >> 0x1fU))) << 0xcU));
-            } else {
-                vlSelf->ysyx_23060319_top__DOT__imm = 0U;
-            }
         } else {
-            vlSelf->ysyx_23060319_top__DOT__imm = 0U;
-        }
-    } else {
-        vlSelf->ysyx_23060319_top__DOT__imm = ((0x10U 
-                                                & vlSelf->ysyx_23060319_top__DOT__inst)
-                                                ? (
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 3U)))) {
+                if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                              >> 2U)))) {
+                    if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                            vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                            vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 1U;
+                        }
+                    }
+                }
+            }
+            vlSelf->ysyx_23060319_top__DOT__imm = (
                                                    (8U 
                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
                                                     ? 0U
                                                     : 
                                                    ((4U 
                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
-                                                     ? 
-                                                    ((2U 
-                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
-                                                      ? 
-                                                     ((1U 
-                                                       & vlSelf->ysyx_23060319_top__DOT__inst)
-                                                       ? 
-                                                      (0xfffff000U 
-                                                       & vlSelf->ysyx_23060319_top__DOT__inst)
-                                                       : 0U)
-                                                      : 0U)
+                                                     ? 0U
                                                      : 
                                                     ((2U 
                                                       & vlSelf->ysyx_23060319_top__DOT__inst)
@@ -560,49 +855,109 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                                                        & vlSelf->ysyx_23060319_top__DOT__inst)
                                                        ? 
                                                       (((- (IData)(
-                                                                   (1U 
-                                                                    & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                                       >> 0xbU)))) 
+                                                                   (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                    >> 0x1fU))) 
                                                         << 0xcU) 
-                                                       | (vlSelf->ysyx_23060319_top__DOT__inst 
-                                                          >> 0x14U))
+                                                       | ((0xfe0U 
+                                                           & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                              >> 0x14U)) 
+                                                          | (0x1fU 
+                                                             & (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                >> 7U))))
                                                        : 0U)
-                                                      : 0U)))
-                                                : 0U);
+                                                      : 0U)));
+        }
+    } else if ((0x10U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+        if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                      >> 3U)))) {
+            if ((4U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__mux3 = 0U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 0U;
+                    }
+                }
+            } else if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                    vlSelf->ysyx_23060319_top__DOT__mux3 = 0U;
+                    vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                    vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 1U;
+                }
+            }
+        }
+        vlSelf->ysyx_23060319_top__DOT__imm = ((8U 
+                                                & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                ? 0U
+                                                : (
+                                                   (4U 
+                                                    & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                    ? 
+                                                   ((2U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                     ? 
+                                                    ((1U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      ? 
+                                                     (0xfffff000U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      : 0U)
+                                                     : 0U)
+                                                    : 
+                                                   ((2U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                     ? 
+                                                    ((1U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      ? 
+                                                     (((- (IData)(
+                                                                  (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                   >> 0x1fU))) 
+                                                       << 0xcU) 
+                                                      | (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                         >> 0x14U))
+                                                      : 0U)
+                                                     : 0U)));
+    } else {
+        if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                      >> 3U)))) {
+            if ((1U & (~ (vlSelf->ysyx_23060319_top__DOT__inst 
+                          >> 2U)))) {
+                if ((2U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                    if ((1U & vlSelf->ysyx_23060319_top__DOT__inst)) {
+                        vlSelf->ysyx_23060319_top__DOT__RegWrite = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__mux3 = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = 1U;
+                        vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = 1U;
+                    }
+                }
+            }
+        }
+        vlSelf->ysyx_23060319_top__DOT__imm = ((8U 
+                                                & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                ? 0U
+                                                : (
+                                                   (4U 
+                                                    & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                    ? 0U
+                                                    : 
+                                                   ((2U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                     ? 
+                                                    ((1U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      ? 
+                                                     (((- (IData)(
+                                                                  (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                                   >> 0x1fU))) 
+                                                       << 0xcU) 
+                                                      | (vlSelf->ysyx_23060319_top__DOT__inst 
+                                                         >> 0x14U))
+                                                      : 0U)
+                                                     : 0U)));
     }
-    vlSelf->__Vtableidx1 = ((0x380U & (vlSelf->ysyx_23060319_top__DOT__inst 
-                                       >> 5U)) | (0x7fU 
-                                                  & vlSelf->ysyx_23060319_top__DOT__inst));
-    vlSelf->ysyx_23060319_top__DOT__do_JUMP = Vysyx_23060319_top__ConstPool__TABLE_hca46ea29_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__RegWrite = Vysyx_23060319_top__ConstPool__TABLE_h2beeb46e_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__MemRead = Vysyx_23060319_top__ConstPool__TABLE_he56f561c_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__MemWrite = Vysyx_23060319_top__ConstPool__TABLE_h505b1bfd_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__MemSize = Vysyx_23060319_top__ConstPool__TABLE_hea7bdda3_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__branch = Vysyx_23060319_top__ConstPool__TABLE_h923d21fa_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = Vysyx_23060319_top__ConstPool__TABLE_h67d9b27f_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__ALU_SrcB = Vysyx_23060319_top__ConstPool__TABLE_hff3a81a7_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__mux3 = Vysyx_23060319_top__ConstPool__TABLE_h7d0ef9d7_0
-        [vlSelf->__Vtableidx1];
-    vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__pair_list[0U] 
-        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__Reg1)));
-    vlSelf->ysyx_23060319_top__DOT__branch0__DOT____VdfgExtracted_h2387256d__0 
-        = VL_LTS_III(32, vlSelf->ysyx_23060319_top__DOT__Reg1, vlSelf->ysyx_23060319_top__DOT__Reg2);
-    vlSelf->ysyx_23060319_top__DOT__branch0__DOT____VdfgExtracted_h27b9220a__0 
-        = VL_GTES_III(32, vlSelf->ysyx_23060319_top__DOT__Reg1, vlSelf->ysyx_23060319_top__DOT__Reg2);
-    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__pair_list[1U] 
-        = (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__Reg2));
-    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__pair_list[0U] 
-        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__imm)));
-    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__data_list[0U] 
-        = vlSelf->ysyx_23060319_top__DOT__imm;
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__hit 
         = ((IData)(vlSelf->ysyx_23060319_top__DOT__mux3) 
            == vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__key_list
@@ -622,6 +977,33 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
            | ((IData)(vlSelf->ysyx_23060319_top__DOT__mux3) 
               == vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__key_list
               [3U]));
+    vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__pair_list[0U] 
+        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG1)));
+    vlSelf->ysyx_23060319_top__DOT__branch0__DOT____VdfgExtracted_h2387256d__0 
+        = VL_LTS_III(32, vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG1, vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG2);
+    vlSelf->ysyx_23060319_top__DOT__branch0__DOT____VdfgExtracted_h27b9220a__0 
+        = VL_GTES_III(32, vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG1, vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG2);
+    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__pair_list[1U] 
+        = (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG2));
+    vlSelf->ysyx_23060319_top__DOT__dnpc_sel = ((IData)(vlSelf->ysyx_23060319_top__DOT__is_mret)
+                                                 ? 1U
+                                                 : 
+                                                ((IData)(vlSelf->ysyx_23060319_top__DOT__is_ecall)
+                                                  ? 2U
+                                                  : 0U));
+    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[0U] 
+        = (0x300000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__csr_rdata)));
+    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[0U] 
+        = vlSelf->ysyx_23060319_top__DOT__csr_rdata;
+    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit 
+        = ((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_SrcB) 
+           == vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__key_list
+           [0U]);
+    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit 
+        = ((IData)(vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit) 
+           | ((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_SrcB) 
+              == vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__key_list
+              [1U]));
     vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__hit 
         = ((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_SrcA) 
            == vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__key_list
@@ -643,15 +1025,24 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                           [1U]))) & vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__data_list
               [1U]));
     vlSelf->ysyx_23060319_top__DOT__op1 = vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__lut_out;
-    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit 
-        = ((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_SrcB) 
-           == vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__key_list
+    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__pair_list[0U] 
+        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__imm)));
+    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__data_list[0U] 
+        = vlSelf->ysyx_23060319_top__DOT__imm;
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__hit 
+        = ((IData)(vlSelf->ysyx_23060319_top__DOT__dnpc_sel) 
+           == vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list
            [0U]);
-    vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit 
-        = ((IData)(vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit) 
-           | ((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_SrcB) 
-              == vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__key_list
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__hit 
+        = ((IData)(vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__hit) 
+           | ((IData)(vlSelf->ysyx_23060319_top__DOT__dnpc_sel) 
+              == vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list
               [1U]));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__hit 
+        = ((IData)(vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__hit) 
+           | ((IData)(vlSelf->ysyx_23060319_top__DOT__dnpc_sel) 
+              == vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list
+              [2U]));
     vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__lut_out 
         = ((- (IData)(((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_SrcB) 
                        == vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__key_list
@@ -664,94 +1055,234 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___stl_sequent__TOP__0(Vysyx_23060
                           [1U]))) & vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__data_list
               [1U]));
     vlSelf->ysyx_23060319_top__DOT__op2 = vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__lut_out;
-    vlSelf->ysyx_23060319_top__DOT__alu0__DOT____VdfgExtracted_h3a4640af__0 
-        = (VL_LTS_III(32, vlSelf->ysyx_23060319_top__DOT__op1, vlSelf->ysyx_23060319_top__DOT__op2)
-            ? 1U : 0U);
-    vlSelf->ysyx_23060319_top__DOT__ALU_out = ((8U 
-                                                & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+    vlSelf->ysyx_23060319_top__DOT__alu0__DOT__div_overflow 
+        = ((0x80000000U == vlSelf->ysyx_23060319_top__DOT__op1) 
+           & (0xffffffffU == vlSelf->ysyx_23060319_top__DOT__op2));
+    vlSelf->ysyx_23060319_top__DOT__alu0__DOT__mul_signed 
+        = VL_MULS_QQQ(64, VL_EXTENDS_QI(64,32, vlSelf->ysyx_23060319_top__DOT__op1), 
+                      VL_EXTENDS_QI(64,32, vlSelf->ysyx_23060319_top__DOT__op2));
+    vlSelf->ysyx_23060319_top__DOT__ALU_out = ((IData)(vlSelf->ysyx_23060319_top__DOT__is_m_ext)
                                                 ? (
-                                                   (4U 
-                                                    & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
-                                                    ? 0U
-                                                    : 
-                                                   ((2U 
-                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                   (0x4000U 
+                                                    & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                    ? 
+                                                   ((0x2000U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
                                                      ? 
-                                                    ((1U 
-                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
-                                                      ? 0U
-                                                      : vlSelf->ysyx_23060319_top__DOT__op2)
-                                                     : 
-                                                    ((1U 
-                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                    ((0x1000U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
                                                       ? 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      & vlSelf->ysyx_23060319_top__DOT__op2)
+                                                     ((0U 
+                                                       == vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       ? vlSelf->ysyx_23060319_top__DOT__op1
+                                                       : 
+                                                      VL_MODDIV_III(32, vlSelf->ysyx_23060319_top__DOT__op1, vlSelf->ysyx_23060319_top__DOT__op2))
                                                       : 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      | vlSelf->ysyx_23060319_top__DOT__op2))))
+                                                     ((0U 
+                                                       == vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       ? vlSelf->ysyx_23060319_top__DOT__op1
+                                                       : 
+                                                      ((IData)(vlSelf->ysyx_23060319_top__DOT__alu0__DOT__div_overflow)
+                                                        ? 0U
+                                                        : 
+                                                       VL_MODDIVS_III(32, vlSelf->ysyx_23060319_top__DOT__op1, vlSelf->ysyx_23060319_top__DOT__op2))))
+                                                     : 
+                                                    ((0x1000U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      ? 
+                                                     ((0U 
+                                                       == vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       ? 0xffffffffU
+                                                       : 
+                                                      VL_DIV_III(32, vlSelf->ysyx_23060319_top__DOT__op1, vlSelf->ysyx_23060319_top__DOT__op2))
+                                                      : 
+                                                     ((0U 
+                                                       == vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       ? 0xffffffffU
+                                                       : 
+                                                      ((IData)(vlSelf->ysyx_23060319_top__DOT__alu0__DOT__div_overflow)
+                                                        ? 0x80000000U
+                                                        : 
+                                                       VL_DIVS_III(32, vlSelf->ysyx_23060319_top__DOT__op1, vlSelf->ysyx_23060319_top__DOT__op2)))))
+                                                    : 
+                                                   ((0x2000U 
+                                                     & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                     ? 
+                                                    ((0x1000U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      ? (IData)(
+                                                                (((QData)((IData)(vlSelf->ysyx_23060319_top__DOT__op1)) 
+                                                                  * (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__op2))) 
+                                                                 >> 0x20U))
+                                                      : (IData)(
+                                                                (VL_MULS_QQQ(64, 
+                                                                             VL_EXTENDS_QI(64,32, vlSelf->ysyx_23060319_top__DOT__op1), 
+                                                                             VL_EXTENDS_QQ(64,33, (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__op2)))) 
+                                                                 >> 0x20U)))
+                                                     : 
+                                                    ((0x1000U 
+                                                      & vlSelf->ysyx_23060319_top__DOT__inst)
+                                                      ? (IData)(
+                                                                (vlSelf->ysyx_23060319_top__DOT__alu0__DOT__mul_signed 
+                                                                 >> 0x20U))
+                                                      : (IData)(vlSelf->ysyx_23060319_top__DOT__alu0__DOT__mul_signed))))
                                                 : (
-                                                   (4U 
+                                                   (8U 
                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
                                                     ? 
-                                                   ((2U 
+                                                   ((4U 
+                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                     ? 0U
+                                                     : 
+                                                    ((2U 
+                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                      ? 
+                                                     ((1U 
+                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                       ? 0U
+                                                       : vlSelf->ysyx_23060319_top__DOT__op2)
+                                                      : 
+                                                     ((1U 
+                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                       ? 
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       & vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       : 
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       | vlSelf->ysyx_23060319_top__DOT__op2))))
+                                                    : 
+                                                   ((4U 
                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
                                                      ? 
-                                                    ((1U 
+                                                    ((2U 
                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
                                                       ? 
-                                                     VL_SHIFTRS_III(32,32,5, vlSelf->ysyx_23060319_top__DOT__op1, 
-                                                                    (0x1fU 
-                                                                     & vlSelf->ysyx_23060319_top__DOT__op2))
-                                                      : 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      >> 
-                                                      (0x1fU 
-                                                       & vlSelf->ysyx_23060319_top__DOT__op2)))
-                                                     : 
-                                                    ((1U 
-                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
-                                                      ? 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      ^ vlSelf->ysyx_23060319_top__DOT__op2)
-                                                      : 
-                                                     ((vlSelf->ysyx_23060319_top__DOT__op1 
-                                                       >> 0x1fU)
+                                                     ((1U 
+                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
                                                        ? 
-                                                      ((vlSelf->ysyx_23060319_top__DOT__op2 
-                                                        >> 0x1fU)
-                                                        ? vlSelf->ysyx_23060319_top__DOT__alu0__DOT____VdfgExtracted_h3a4640af__0
+                                                      VL_SHIFTRS_III(32,32,5, vlSelf->ysyx_23060319_top__DOT__op1, 
+                                                                     (0x1fU 
+                                                                      & vlSelf->ysyx_23060319_top__DOT__op2))
+                                                       : 
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       >> 
+                                                       (0x1fU 
+                                                        & vlSelf->ysyx_23060319_top__DOT__op2)))
+                                                      : 
+                                                     ((1U 
+                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                       ? 
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       ^ vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       : 
+                                                      ((vlSelf->ysyx_23060319_top__DOT__op1 
+                                                        < vlSelf->ysyx_23060319_top__DOT__op2)
+                                                        ? 1U
+                                                        : 0U)))
+                                                     : 
+                                                    ((2U 
+                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                      ? 
+                                                     ((1U 
+                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                       ? 
+                                                      (VL_LTS_III(32, vlSelf->ysyx_23060319_top__DOT__op1, vlSelf->ysyx_23060319_top__DOT__op2)
+                                                        ? 1U
                                                         : 0U)
                                                        : 
-                                                      ((vlSelf->ysyx_23060319_top__DOT__op2 
-                                                        >> 0x1fU)
-                                                        ? 1U
-                                                        : vlSelf->ysyx_23060319_top__DOT__alu0__DOT____VdfgExtracted_h3a4640af__0))))
-                                                    : 
-                                                   ((2U 
-                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
-                                                     ? 
-                                                    ((1U 
-                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
-                                                      ? vlSelf->ysyx_23060319_top__DOT__alu0__DOT____VdfgExtracted_h3a4640af__0
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       << 
+                                                       (0x1fU 
+                                                        & vlSelf->ysyx_23060319_top__DOT__op2)))
                                                       : 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      << 
-                                                      (0x1fU 
-                                                       & vlSelf->ysyx_23060319_top__DOT__op2)))
-                                                     : 
-                                                    ((1U 
-                                                      & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
-                                                      ? 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      - vlSelf->ysyx_23060319_top__DOT__op2)
-                                                      : 
-                                                     (vlSelf->ysyx_23060319_top__DOT__op1 
-                                                      + vlSelf->ysyx_23060319_top__DOT__op2)))));
+                                                     ((1U 
+                                                       & (IData)(vlSelf->ysyx_23060319_top__DOT__ALU_ctrl))
+                                                       ? 
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       - vlSelf->ysyx_23060319_top__DOT__op2)
+                                                       : 
+                                                      (vlSelf->ysyx_23060319_top__DOT__op1 
+                                                       + vlSelf->ysyx_23060319_top__DOT__op2))))));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__pair_list[2U] 
+        = (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_out));
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[3U] 
         = (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__ALU_out));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list[2U] 
+        = vlSelf->ysyx_23060319_top__DOT__ALU_out;
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[3U] 
         = vlSelf->ysyx_23060319_top__DOT__ALU_out;
+    if (vlSelf->ysyx_23060319_top__DOT__MemRead) {
+        Vysyx_23060319_top___024root____Vdpiimwrap_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi_TOP(vlSelf->ysyx_23060319_top__DOT__ALU_out, 4U, vlSelf->__Vfunc_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi__5__Vfuncout);
+        vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data 
+            = vlSelf->__Vfunc_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi__5__Vfuncout;
+        vlSelf->ysyx_23060319_top__DOT__MemOut = ((4U 
+                                                   & (IData)(vlSelf->ysyx_23060319_top__DOT__MemSize))
+                                                   ? 
+                                                  ((2U 
+                                                    & (IData)(vlSelf->ysyx_23060319_top__DOT__MemSize))
+                                                    ? 0U
+                                                    : 
+                                                   ((1U 
+                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__MemSize))
+                                                     ? 
+                                                    (0xffffU 
+                                                     & vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data)
+                                                     : 
+                                                    (0xffU 
+                                                     & vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data)))
+                                                   : 
+                                                  ((2U 
+                                                    & (IData)(vlSelf->ysyx_23060319_top__DOT__MemSize))
+                                                    ? 
+                                                   ((1U 
+                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__MemSize))
+                                                     ? 0U
+                                                     : vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data)
+                                                    : 
+                                                   ((1U 
+                                                     & (IData)(vlSelf->ysyx_23060319_top__DOT__MemSize))
+                                                     ? 
+                                                    (((- (IData)(
+                                                                 (1U 
+                                                                  & (vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data 
+                                                                     >> 0xfU)))) 
+                                                      << 0x10U) 
+                                                     | (0xffffU 
+                                                        & vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data))
+                                                     : 
+                                                    (((- (IData)(
+                                                                 (1U 
+                                                                  & (vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data 
+                                                                     >> 7U)))) 
+                                                      << 8U) 
+                                                     | (0xffU 
+                                                        & vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data)))));
+    } else {
+        vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data = 0U;
+        vlSelf->ysyx_23060319_top__DOT__MemOut = 0U;
+    }
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out 
+        = ((- (IData)(((IData)(vlSelf->ysyx_23060319_top__DOT__dnpc_sel) 
+                       == vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list
+                       [0U]))) & vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list
+           [0U]);
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out 
+        = (vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out 
+           | ((- (IData)(((IData)(vlSelf->ysyx_23060319_top__DOT__dnpc_sel) 
+                          == vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list
+                          [1U]))) & vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list
+              [1U]));
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out 
+        = (vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out 
+           | ((- (IData)(((IData)(vlSelf->ysyx_23060319_top__DOT__dnpc_sel) 
+                          == vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list
+                          [2U]))) & vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list
+              [2U]));
+    vlSelf->ysyx_23060319_top__DOT__dnpc = vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out;
+    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[2U] 
+        = (0x100000000ULL | (QData)((IData)(vlSelf->ysyx_23060319_top__DOT__MemOut)));
+    vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__data_list[2U] 
+        = vlSelf->ysyx_23060319_top__DOT__MemOut;
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__lut_out 
         = ((- (IData)(((IData)(vlSelf->ysyx_23060319_top__DOT__mux3) 
                        == vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__key_list
@@ -785,7 +1316,6 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___eval_stl(Vysyx_23060319_top___0
     // Body
     if (vlSelf->__VstlTriggered.at(0U)) {
         Vysyx_23060319_top___024root___stl_sequent__TOP__0(vlSelf);
-        vlSelf->__Vm_traceActivity[4U] = 1U;
         vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->__Vm_traceActivity[2U] = 1U;
         vlSelf->__Vm_traceActivity[1U] = 1U;
@@ -838,9 +1368,6 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___ctor_var_reset(Vysyx_23060319_t
     vlSelf->rst = VL_RAND_RESET_I(1);
     vlSelf->ysyx_23060319_top__DOT__pc = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__do_JUMP = VL_RAND_RESET_I(1);
-    vlSelf->ysyx_23060319_top__DOT__snpc = VL_RAND_RESET_I(32);
-    vlSelf->ysyx_23060319_top__DOT__Reg1 = VL_RAND_RESET_I(32);
-    vlSelf->ysyx_23060319_top__DOT__Reg2 = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__reg_din = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__inst = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__branch = VL_RAND_RESET_I(3);
@@ -849,6 +1376,11 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___ctor_var_reset(Vysyx_23060319_t
     vlSelf->ysyx_23060319_top__DOT__MemWrite = VL_RAND_RESET_I(1);
     vlSelf->ysyx_23060319_top__DOT__MemSize = VL_RAND_RESET_I(3);
     vlSelf->ysyx_23060319_top__DOT__mux3 = VL_RAND_RESET_I(2);
+    vlSelf->ysyx_23060319_top__DOT__is_csr = VL_RAND_RESET_I(1);
+    vlSelf->ysyx_23060319_top__DOT__csr_op = VL_RAND_RESET_I(2);
+    vlSelf->ysyx_23060319_top__DOT__is_m_ext = VL_RAND_RESET_I(1);
+    vlSelf->ysyx_23060319_top__DOT__is_mret = VL_RAND_RESET_I(1);
+    vlSelf->ysyx_23060319_top__DOT__is_ecall = VL_RAND_RESET_I(1);
     vlSelf->ysyx_23060319_top__DOT__ALU_ctrl = VL_RAND_RESET_I(4);
     vlSelf->ysyx_23060319_top__DOT__ALU_SrcA = VL_RAND_RESET_I(1);
     vlSelf->ysyx_23060319_top__DOT__op1 = VL_RAND_RESET_I(32);
@@ -857,13 +1389,38 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___ctor_var_reset(Vysyx_23060319_t
     vlSelf->ysyx_23060319_top__DOT__ALU_out = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__imm = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__MemOut = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr_rdata = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__dnpc = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__dnpc_sel = VL_RAND_RESET_I(2);
+    for (int __Vi0 = 0; __Vi0 < 3; ++__Vi0) {
+        vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__pair_list[__Vi0] = VL_RAND_RESET_Q(34);
+    }
+    for (int __Vi0 = 0; __Vi0 < 3; ++__Vi0) {
+        vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__key_list[__Vi0] = VL_RAND_RESET_I(2);
+    }
+    for (int __Vi0 = 0; __Vi0 < 3; ++__Vi0) {
+        vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__data_list[__Vi0] = VL_RAND_RESET_I(32);
+    }
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__lut_out = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__m_dnpc__DOT__i0__DOT__hit = VL_RAND_RESET_I(1);
+    vlSelf->ysyx_23060319_top__DOT__PC_0__DOT__snpc = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG1 = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__branch0__DOT__signed_REG2 = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__branch0__DOT____VdfgExtracted_h2387256d__0 = VL_RAND_RESET_I(1);
     vlSelf->ysyx_23060319_top__DOT__branch0__DOT____VdfgExtracted_h27b9220a__0 = VL_RAND_RESET_I(1);
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
         vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__rf[__Vi0] = VL_RAND_RESET_I(32);
     }
     vlSelf->ysyx_23060319_top__DOT__reg_file0__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
-    vlSelf->ysyx_23060319_top__DOT__alu0__DOT____VdfgExtracted_h3a4640af__0 = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__alu0__DOT__mul_signed = VL_RAND_RESET_Q(64);
+    vlSelf->ysyx_23060319_top__DOT__alu0__DOT__div_overflow = VL_RAND_RESET_I(1);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mstatus = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mtvec = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mepc = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mcause = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mie = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mip = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__csr0__DOT__mscratch = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->ysyx_23060319_top__DOT__m0__DOT__i0__DOT__pair_list[__Vi0] = VL_RAND_RESET_Q(33);
     }
@@ -886,10 +1443,7 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___ctor_var_reset(Vysyx_23060319_t
     }
     vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__lut_out = VL_RAND_RESET_I(32);
     vlSelf->ysyx_23060319_top__DOT__m1__DOT__i0__DOT__hit = VL_RAND_RESET_I(1);
-    for (int __Vi0 = 0; __Vi0 < 256; ++__Vi0) {
-        vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__memory[__Vi0] = VL_RAND_RESET_I(32);
-    }
-    vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
+    vlSelf->ysyx_23060319_top__DOT__data_memory0__DOT__raw_data = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__pair_list[__Vi0] = VL_RAND_RESET_Q(34);
     }
@@ -903,21 +1457,10 @@ VL_ATTR_COLD void Vysyx_23060319_top___024root___ctor_var_reset(Vysyx_23060319_t
     vlSelf->ysyx_23060319_top__DOT__m2__DOT__i0__DOT__hit = VL_RAND_RESET_I(1);
     vlSelf->__Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__pc_read__0__Vfuncout = 0;
     vlSelf->__Vfunc_ysyx_23060319_top__DOT__mem_inst0__DOT__ebreak__1__Vfuncout = 0;
-    vlSelf->__Vtableidx1 = 0;
-    vlSelf->__Vdlyvdim0__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v0 = 0;
-    vlSelf->__Vdlyvlsb__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v0 = 0;
-    vlSelf->__Vdlyvval__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v0 = VL_RAND_RESET_I(8);
-    vlSelf->__Vdlyvset__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v0 = 0;
-    vlSelf->__Vdlyvdim0__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v1 = 0;
-    vlSelf->__Vdlyvlsb__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v1 = 0;
-    vlSelf->__Vdlyvval__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v1 = VL_RAND_RESET_I(16);
-    vlSelf->__Vdlyvset__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v1 = 0;
-    vlSelf->__Vdlyvdim0__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v2 = 0;
-    vlSelf->__Vdlyvval__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v2 = VL_RAND_RESET_I(32);
-    vlSelf->__Vdlyvset__ysyx_23060319_top__DOT__data_memory0__DOT__memory__v2 = 0;
+    vlSelf->__Vfunc_ysyx_23060319_top__DOT__data_memory0__DOT__pmem_read_dpi__5__Vfuncout = 0;
     vlSelf->__Vtrigrprev__TOP__clk = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__rst = VL_RAND_RESET_I(1);
-    for (int __Vi0 = 0; __Vi0 < 5; ++__Vi0) {
+    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
     }
 }

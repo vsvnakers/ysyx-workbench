@@ -10,7 +10,7 @@ default: Vysyx_23060319_top
 # Perl executable (from $PERL)
 PERL = perl
 # Path to Verilator kit (from $VERILATOR_ROOT)
-VERILATOR_ROOT = /home/ysyx/verilator
+VERILATOR_ROOT = /mnt/e/ysyx/verilator-5.008
 # SystemC include directory with systemc.h (from $SYSTEMC_INCLUDE)
 SYSTEMC_INCLUDE ?= 
 # SystemC library directory with libsystemc.a (from $SYSTEMC_LIBDIR)
@@ -35,7 +35,7 @@ VM_PREFIX = Vysyx_23060319_top
 VM_MODPREFIX = Vysyx_23060319_top
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
-	-I./include -Wall --std=c++14 -O2  \
+	-I./include -Wall --std=c++14 -O2 \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
