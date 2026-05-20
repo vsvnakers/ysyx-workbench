@@ -4,6 +4,11 @@ VERILATOR_ROOT ?= /mnt/e/ysyx/verilator-5.008
 VERILATOR = $(VERILATOR_ROOT)/bin/verilator
 export VERILATOR_ROOT
 
+AM_HOME ?= /mnt/e/ysyx/ysyx-workbench/abstract-machine
+NPC_HOME ?= /mnt/e/ysyx/ysyx-workbench/npc
+export AM_HOME
+export NPC_HOME
+
 CROSS_COMPILE := riscv64-unknown-elf
 CXX := $(CROSS_COMPILE)-g++
 CC  := $(CROSS_COMPILE)-gcc
@@ -11,6 +16,8 @@ LD  := $(CROSS_COMPILE)-ld
 AS  := $(CROSS_COMPILE)-as
 OBJCOPY := $(CROSS_COMPILE)-objcopy
 OBJDUMP := $(CROSS_COMPILE)-objdump
+
+export PATH := /opt/riscv/bin:$(PATH)
 
 VSRCS = $(shell find ./vsrc -name "*.v")
 CSRCS = $(shell find ./csrc -name "*.cpp")
@@ -136,6 +143,19 @@ test-um: sim $(addprefix test-rv32um-, $(RV32UM_TESTS))
 test-mi: sim $(addprefix test-rv32mi-, $(RV32MI_TESTS))
 	@echo "=== RV32MI tests completed ==="
 
+# ===== AM-Kernels Tests =====
+AM_TESTS_DIR = ../am-kernels/tests
+AM_ARCH = riscv32-npc
+
+test-am: sim
+	@echo "=== Running am-kernels cpu-tests ==="
+	@$(MAKE) -C $(AM_TESTS_DIR)/cpu-tests ARCH=$(AM_ARCH) CROSS_COMPILE=$(CROSS_COMPILE)- run
+	@echo "=== Running am-kernels alu-tests ==="
+	@$(MAKE) -C $(AM_TESTS_DIR)/alu-tests ARCH=$(AM_ARCH) CROSS_COMPILE=$(CROSS_COMPILE)- run
+	@echo "=== Running am-kernels am-tests ==="
+	@$(MAKE) -C $(AM_TESTS_DIR)/am-tests ARCH=$(AM_ARCH) CROSS_COMPILE=$(CROSS_COMPILE)- run
+	@echo "=== All am-kernels tests completed ==="
+
 # ===== RT-Thread =====
 RTT_DIR = ../rt-thread-am
 RTT_BIN = $(RTT_DIR)/build/rtthread.bin
@@ -158,4 +178,4 @@ clean:
 	rm -rf $(TEST_BUILD_DIR)
 	rm -f simx.vcd wave.vcd
 
-.PHONY: all sim run test-all test-ui test-um test-mi rtt rtt-run wave clean
+.PHONY: all sim run test-all test-ui test-um test-mi test-am rtt rtt-run wave clean
