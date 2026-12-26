@@ -7,6 +7,16 @@
 !*.v
 !*.cc
 !*.cpp
+!*.md
+!*.f
+!*.sh
 !.gitignore
 !README.md
 build/
+build-tests/
+obj_dir*/
+run-logs/
+verilator_build.log
+*.vcd
+*.bin
+*.elf

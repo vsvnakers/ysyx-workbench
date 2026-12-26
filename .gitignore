@@ -14,3 +14,21 @@
 !/nvboard/*
 !/am-kernels/*
 /am-kernels
+
+# Build outputs, logs, waveforms, and local toolchains
+/local-tools/
+/rt-thread/
+/rt-thread-am/
+/am-tests/
+/*.zip
+*.vcd
+npc/obj_dir*/
+npc/soc-sim/obj_dir*/
+npc/soc-sim/*.bin
+npc/soc-sim/*.elf
+npc/timing/obj_dir/
+npc/run-logs/
+npc/build-tests/
+npc/verilator_build.log
+abstract-machine/*/build/
+nemu/build/
