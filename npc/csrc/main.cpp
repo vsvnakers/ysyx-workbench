@@ -41,7 +41,6 @@ int main(int argc, char **argv)
     // }
 
     delete top; // 释放资源
-    tfp->close();
+    if (tfp->isOpen()) tfp->close();
     return is_exit_status_bad();
 }
-

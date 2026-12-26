@@ -24,21 +24,23 @@ CSRCS = $(shell find ./csrc -name "*.cpp")
 HSRCS = $(shell find ./include -name "*.h")
 
 TOP_MODULE := ysyx_23060319_top
+BUILD_DIR ?= obj_dir
 
 CFLAGS += -Wall --std=c++14 -O2
-LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -ltinfo -static
+LDFLAGS += -L/usr/lib -L/usr/lib/llvm-14 -lreadline -ltinfo -ldl
 VFLAGS  = -Wall --cc --trace --exe --build -Wno-lint --top-module $(TOP_MODULE)
 
 INCLUDE = -I./include
 
-NPC_BIN = obj_dir/Vysyx_23060319_top
+NPC_BIN = $(BUILD_DIR)/Vysyx_23060319_top
+TEST_ARGS ?=
 
 # ===== Build NPC simulator =====
 $(NPC_BIN):
-	$(VERILATOR) $(VFLAGS) $(CSRCS) $(VSRCS) \
+	$(VERILATOR) $(VFLAGS) --Mdir $(BUILD_DIR) $(CSRCS) $(VSRCS) \
 		-CFLAGS "$(INCLUDE) $(CFLAGS)" \
 		-LDFLAGS "$(LDFLAGS)" > verilator_build.log 2>&1
-	make -C obj_dir -f Vysyx_23060319_top.mk
+	$(MAKE) -C $(BUILD_DIR) -f Vysyx_23060319_top.mk
 
 sim: $(NPC_BIN)
 
@@ -68,7 +70,7 @@ ALL_TESTS = $(addprefix rv32ui-, $(RV32UI_TESTS)) \
 # Usage: $(call run-test,test-name,bin-path)
 define run-test
 	@echo "=== Running: $(1) ==="
-	@$(NPC_BIN) $(2) -b > $(LOG_DIR)/$(1).log 2>&1; \
+	@$(NPC_BIN) $(TEST_ARGS) $(2) -b > $(LOG_DIR)/$(1).log 2>&1; \
 	EXIT=$$?; \
 	if [ $$EXIT -eq 0 ]; then \
 		echo "PASS: $(1)"; \

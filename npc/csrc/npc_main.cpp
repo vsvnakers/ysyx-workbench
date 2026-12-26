@@ -139,8 +139,8 @@ void npc_init_monitor(int argc, char **argv)
     /* Load the image to memory. This will overwrite the built-in image. */
     long img_size = load_img();
 
-    /* Initialize differential testing. */ // TODO
-    // init_difftest(diff_so_file, img_size, difftest_port);
+    /* Initialize differential testing. */
+    init_difftest(diff_so_file, img_size, difftest_port);
 
     /* Initialize the simple debugger. */ // TODO
     init_sdb();
