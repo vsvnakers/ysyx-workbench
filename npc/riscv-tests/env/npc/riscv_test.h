@@ -13,6 +13,11 @@
 
 #define RVTEST_RV32M                                                    \
   .macro init;                                                          \
+  .weak mtvec_handler;                                                  \
+  la t0, mtvec_handler;                                                 \
+  beqz t0, 1f;                                                         \
+  csrw mtvec, t0;                                                       \
+1: li t0, 0;                                                           \
   .endm
 
 #define RVTEST_RV32UF                                                   \
