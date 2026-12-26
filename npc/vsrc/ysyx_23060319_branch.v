@@ -1,41 +1,24 @@
 module ysyx_23060319_branch(
     input [31:0] REG1,
     input [31:0] REG2,
-    input [2:0]  func3, 
+    input [2:0]  func3,
     output reg   BrE
 );
+    // Share one 33-bit subtraction for signed/unsigned comparisons.
+    wire [32:0] diff = {1'b0, REG1} - {1'b0, REG2};
+    wire eq   = (REG1 == REG2);
+    wire lt_u = diff[32];
+    wire lt_s = (REG1[31] != REG2[31]) ? REG1[31] : diff[31];
 
-wire signed [31:0] signed_REG1;
-wire signed [31:0] signed_REG2;
-
-assign signed_REG1 = REG1;
-assign signed_REG2 = REG2;
-
-always@(*)
-    begin
-        case(func3)
-            3'b000:BrE = signed_REG1 == signed_REG2 ? 1 : 0; // beq
-            3'b001:BrE = signed_REG1 != signed_REG2 ? 1 : 0; // bne
-            3'b100:BrE = signed_REG1 <  signed_REG2 ? 1 : 0; // blt
-            3'b101:BrE = signed_REG1 >= signed_REG2 ? 1 : 0; // bge
-
-            3'b110:begin   // bltu
-                case({signed_REG1[31], signed_REG2[31]})
-                    2'b00:BrE = signed_REG1 < signed_REG2;
-                    2'b01:BrE = 1; 
-                    2'b10:BrE = 0;
-                    2'b11:BrE = signed_REG1 < signed_REG2;
-                endcase
-            end 
-            3'b111:begin   // bgeu
-                case({signed_REG1[31], signed_REG2[31]})
-                    2'b00:BrE = signed_REG1 >= signed_REG2;
-                    2'b01:BrE = 0;
-                    2'b10:BrE = 1;
-                    2'b11:BrE = signed_REG1 >= signed_REG2;
-                endcase
-            end
-        default: BrE = 0;
+    always @(*) begin
+        case (func3)
+            3'b000:  BrE = eq;    // beq
+            3'b001:  BrE = !eq;   // bne
+            3'b100:  BrE = lt_s;  // blt
+            3'b101:  BrE = !lt_s; // bge
+            3'b110:  BrE = lt_u;  // bltu
+            3'b111:  BrE = !lt_u; // bgeu
+            default: BrE = 1'b0;
         endcase
     end
 endmodule

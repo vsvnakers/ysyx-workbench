@@ -7,22 +7,36 @@ module ysyx_23060319_reg_file(
   input   [4:0]     raddr_2,
     
   output  [31:0]    rdata_1,
-  output  [31:0]    rdata_2
+  output  [31:0]    rdata_2,
+  output  [31:0]    debug_a0
 );
   reg [31:0] rf [0:31];
 /*-----------------Initialize-------------------*/
-  initial   
+`ifndef SYNTHESIS
+  integer i;
+  initial
   begin
-    for(integer i = 0; i < 32; i=i+1)rf[i] = 0;
+    for(i = 0; i < 32; i = i + 1) rf[i] = 0;
   end
+`endif
 /*----------------------------------------------*/
-  always@(posedge clk)    // Write in registers
-  begin
-    if(Reg_Write && waddr != 0)begin
-      rf[waddr] = wdata; // x0寄存器 默认 0
+  genvar row;
+  generate for (row = 1; row < 32; row = row + 1) begin : write_row
+    always @(posedge clk)
+      if (Reg_Write && waddr == row[4:0]) rf[row] <= wdata;
+  end endgenerate
+
+  reg [31:0] read_1, read_2;
+  integer j;
+  always @* begin
+    read_1 = 0;
+    read_2 = 0;
+    for (j = 1; j < 32; j = j + 1) begin
+      read_1 = read_1 | (rf[j] & {32{raddr_1 == j[4:0]}});
+      read_2 = read_2 | (rf[j] & {32{raddr_2 == j[4:0]}});
     end
   end
-
-  assign rdata_1 = rf[raddr_1];
-  assign rdata_2 = rf[raddr_2];
+  assign rdata_1 = read_1;
+  assign rdata_2 = read_2;
+  assign debug_a0 = rf[10];
 endmodule
