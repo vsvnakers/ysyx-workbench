@@ -1,0 +1,13 @@
+ysyx_23060319.v
+ysyx_23060319_pipeline_core.v
+ysyx_23060319_alu.v
+ysyx_23060319_axi_lite_arbiter.v
+ysyx_23060319_axi_lite_clint.v
+ysyx_23060319_axi_lite_router.v
+ysyx_23060319_branch.v
+ysyx_23060319_control_unit.v
+ysyx_23060319_csr.v
+ysyx_23060319_icache.v
+ysyx_23060319_imm.v
+ysyx_23060319_muldiv.v
+ysyx_23060319_register.v
